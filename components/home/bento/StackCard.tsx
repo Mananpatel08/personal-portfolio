@@ -1,39 +1,28 @@
 import { Card } from "@/components/ui/Card";
 import { Pill } from "@/components/ui/Pill";
 import { IconLayers } from "@/components/ui/icons";
-import { stack, stackHighlights } from "@/lib/data/stack";
+import { stack } from "@/lib/data/stack";
 import { cn } from "@/lib/utils";
 
-const primary = new Set(stack.flatMap((g) => g.primary ?? []));
-
-/**
- * Full-width typographic band. Reads as a sentence rather than a logo wall —
- * the things I’d claim depth in sit in full ink, everything else steps back.
- */
 export function StackCard({ className }: { className?: string }) {
   return (
-    <Card className={cn("p-4", className)}>
-      <div className="flex items-start justify-between gap-6">
-        <Pill icon={<IconLayers />}>Stack</Pill>
-        <p className="hidden pt-1 text-caption-sm-regular text-ink-soft sm:block">
-          and the Ubuntu boxes it all runs on
-        </p>
-      </div>
-
-      <ul className="mt-6 flex flex-wrap items-baseline text-h5-medium sm:text-h4-medium sm:mt-7">
-        {stackHighlights.map((item, i) => (
-          <li key={item} className="whitespace-nowrap">
-            <span className={primary.has(item) ? "text-ink" : "text-ink-soft"}>
-              {item}
-            </span>
-            {i < stackHighlights.length - 1 && (
-              <span aria-hidden="true" className="px-2.5 text-accent/40">
-                /
-              </span>
-            )}
-          </li>
+    <Card className={cn("p-5", className)}>
+      <Pill icon={<IconLayers />}>Tech stack</Pill>
+      <dl className="mt-6 grid gap-6 sm:grid-cols-2">
+        {stack.map(({ label, items, primary }) => (
+          <div key={label} className="border-t border-line pt-3">
+            <dt className="text-body-sm-semibold">{label}</dt>
+            <dd className="mt-1 text-body-sm-regular text-ink-soft">
+              {items.map((item, i) => (
+                <span key={item}>
+                  {i > 0 && " · "}
+                  <span className={primary?.includes(item) ? "text-ink" : undefined}>{item}</span>
+                </span>
+              ))}
+            </dd>
+          </div>
         ))}
-      </ul>
+      </dl>
     </Card>
   );
 }

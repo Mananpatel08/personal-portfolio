@@ -45,26 +45,20 @@ export function MusicCard({ className }: { className?: string }) {
   };
 
   return (
-    <Card className={cn("flex flex-col p-4", className)}>
+    <Card className={cn("flex flex-col p-5", className)}>
       <div>
-        <Pill icon={<IconHeadphones />}>What I&rsquo;m listening to</Pill>
+        <Pill icon={<IconHeadphones />}>Listening room</Pill>
       </div>
 
-      <div className="mt-6 flex flex-1 gap-5 sm:gap-8 lg:gap-10">
-        {/* Height comes from the row, width follows from aspect-square, so the
-            art fills from under the pill to the bottom padding exactly as the
-            reference does. A fixed width here would fight align-self:stretch
-            and render a rectangle. The max-heights stop it dominating a
-            narrow card, and the tablet-only min-height stops it collapsing
-            on the card that is full-width but short at that breakpoint. */}
+      <div className="mt-6 flex flex-1 flex-col gap-4 sm:flex-row sm:gap-8 lg:gap-10">
         <AlbumArt
           track={track}
-          className="max-h-32 w-auto shrink-0 self-stretch sm:max-h-52 md:max-lg:min-h-52 md:max-h-56 xl:max-h-60"
+          className="w-36 shrink-0 self-center sm:w-auto sm:self-stretch sm:max-h-52 md:max-lg:min-h-52 md:max-h-56 xl:max-h-60"
         />
 
         <div className="flex min-w-0 flex-1 flex-col">
           <div className="min-w-0 flex-1">
-            <h3 className="truncate text-h4-medium text-ink">
+            <h3 className="truncate text-h4-semibold text-ink">
               {track.title}
             </h3>
             <p className="mt-2 truncate text-body-sm-regular text-ink-soft">

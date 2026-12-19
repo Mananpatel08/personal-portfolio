@@ -1,3 +1,4 @@
+import { CopyButton } from "@/components/ui/CopyButton";
 import { Container } from "@/components/layout/Container";
 import { StatusPill } from "@/components/ui/StatusPill";
 import { IconGithub, IconLinkedin, IconMail } from "@/components/ui/icons";
@@ -12,17 +13,20 @@ const socials = [
 export function ContactBand() {
   return (
     <Container>
-      <section className="border-t border-line pt-14 sm:pt-20">
+      <section className="rounded-feature border border-line bg-surface p-6 sm:p-12 lg:p-16">
         <h2 className="max-w-[17ch] text-display text-ink">
-          Building something that needs a backend?
+          Need a hand with your backend?
         </h2>
 
-        <a
-          href={`mailto:${profile.email}`}
-          className="group mt-8 inline-block text-h2-medium text-ink transition-colors duration-300 hover:text-accent sm:mt-10"
-        >
-          <span className="ulink">{profile.email}</span>
-        </a>
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href={`mailto:${profile.email}`}
+            className="group inline-block text-[clamp(1rem,5.5vw,1.75rem)] font-medium text-ink transition-colors duration-300 hover:text-accent "
+          >
+            <span className="ulink">{profile.email}</span>
+          </a>
+          <CopyButton value={profile.email} label="Copy email address" />
+        </div>
 
         <div className="mt-9 flex flex-wrap items-center gap-3 sm:mt-11">
           <StatusPill />

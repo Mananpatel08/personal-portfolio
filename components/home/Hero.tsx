@@ -10,7 +10,7 @@ export function Hero() {
         <Avatar />
 
         {/* One sentence, two levels: the muted clause carries the facts. */}
-        <h1 className="mt-7 max-w-[17ch] text-pretty text-display text-ink sm:mt-9 sm:max-w-[30ch]">
+        <h1 className="mt-7 max-w-[17ch] text-pretty text-display leading-[1.015] text-ink sm:mt-9 sm:max-w-[30ch]">
           {profile.headline.lead}{" "}
           <span className="text-ink-faint">{profile.headline.muted}</span>
         </h1>

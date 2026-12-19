@@ -1,3 +1,4 @@
+import { CopyButton } from "@/components/ui/CopyButton";
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/Container";
 import { StatusPill } from "@/components/ui/StatusPill";
@@ -30,17 +31,20 @@ export default function ContactPage() {
           The fastest way to reach me is email.
         </h1>
 
-        <a
-          href={`mailto:${profile.email}`}
-          className="group mt-9 inline-flex w-fit items-center gap-4 text-h2-medium text-ink transition-colors duration-300 hover:text-accent sm:mt-12"
-        >
-          <IconMail
-            width={22}
-            height={22}
-            className="hidden shrink-0 text-ink-faint transition-colors group-hover:text-accent sm:block"
-          />
-          <span className="ulink break-all">{profile.email}</span>
-        </a>
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href={`mailto:${profile.email}`}
+            className="group inline-flex w-fit items-center gap-4 text-[clamp(1rem,5.5vw,1.75rem)] font-medium text-ink transition-colors duration-300 hover:text-accent "
+          >
+            <IconMail
+              width={22}
+              height={22}
+              className="hidden shrink-0 text-ink-faint transition-colors group-hover:text-accent sm:block"
+            />
+            <span className="ulink break-words">{profile.email}</span>
+          </a>
+          <CopyButton value={profile.email} label="Copy email address" />
+        </div>
 
         <p className="mt-9 max-w-[54ch] text-body-md-regular text-ink-soft sm:mt-11">
           {profile.availability.note} If it involves an API, a database that

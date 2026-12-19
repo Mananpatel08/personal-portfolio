@@ -15,10 +15,10 @@ export function CaseSection({
   return (
     <section className="grid grid-cols-1 gap-6 border-t border-line pt-10 lg:grid-cols-12 lg:gap-12 lg:pt-12">
       <div className="lg:col-span-3">
-        <p className="font-mono text-caption-sm-regular tabular-nums text-ink-faint">
+        <p className="font-mono text-caption-sm-regular tabular-nums text-accent">
           {String(index).padStart(2, "0")}
         </p>
-        <h2 className="mt-2 text-h5-medium text-ink">{section.title}</h2>
+        <h2 className="mt-2 text-h4-semibold text-ink">{section.title}</h2>
 
         {section.aside ? (
           <div className="mt-7 border-t border-line pt-5 lg:mt-9">
@@ -43,7 +43,7 @@ export function CaseSection({
 
       <div className="space-y-5 lg:col-span-8 lg:col-start-5">
         {section.body.map((paragraph, i) => (
-          <p key={i} className="max-w-[64ch] text-body-md-regular text-ink-soft">
+          <p key={i} className="max-w-[62ch] text-body-md-regular text-ink sm:text-[17px] sm:leading-7">
             {paragraph}
           </p>
         ))}

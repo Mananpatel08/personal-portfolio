@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Card } from "@/components/ui/Card";
 import { Pill } from "@/components/ui/Pill";
 import { ArrowLink } from "@/components/ui/ArrowLink";
@@ -32,6 +32,15 @@ export function ExperienceCard({ className }: { className?: string }) {
     );
   }, []);
 
+  useEffect(() => {
+    const element = scroller.current;
+    if (!element) return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    if (element.firstElementChild) observer.observe(element.firstElementChild);
+    return () => observer.disconnect();
+  }, [measure]);
+
   const attach = useCallback(
     (el: HTMLDivElement | null) => {
       scroller.current = el;
@@ -41,7 +50,7 @@ export function ExperienceCard({ className }: { className?: string }) {
   );
 
   return (
-    <Card className={cn("flex flex-col p-4", className)}>
+    <Card className={cn("flex flex-col p-5", className)}>
       <div>
         <Pill icon={<IconBriefcase />}>Experience</Pill>
       </div>
@@ -78,7 +87,7 @@ export function ExperienceCard({ className }: { className?: string }) {
               />
               {item.href ? (
                 <Link href={item.href} className="group block">
-                  <span className="block text-h6-medium text-ink">
+                  <span className="block text-h6-semibold text-ink">
                     <span className="ulink">{item.label}</span>
                   </span>
                   <span className="mt-1 block text-body-2xs-regular text-ink-soft">
@@ -87,7 +96,7 @@ export function ExperienceCard({ className }: { className?: string }) {
                 </Link>
               ) : (
                 <>
-                  <span className="block text-h6-medium text-ink">
+                  <span className="block text-h6-semibold text-ink">
                     {item.label}
                   </span>
                   <span className="mt-1 block text-body-2xs-regular text-ink-soft">

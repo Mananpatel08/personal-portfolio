@@ -250,7 +250,7 @@ export function ProjectCover({
   return (
     <div
       className={cn(
-        "well relative aspect-160/98 w-full overflow-hidden",
+        "project-drawing well relative aspect-160/98 w-full overflow-hidden",
         className,
       )}
     >

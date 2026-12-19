@@ -9,7 +9,7 @@ function IntegrationFlow() {
   return (
     <div className="well p-3.5 sm:p-4">
       <div className="flex items-center gap-2.5 font-mono text-caption-sm-regular">
-        <span className="rounded-[5px] bg-ink/6 px-1.5 py-0.5 text-ink">
+        <span className="rounded-[5px] bg-accent-wash px-1.5 py-0.5 text-ink">
           POST
         </span>
         <span className="truncate text-ink-soft">/api/hooks/{"{slug}"}</span>
@@ -19,8 +19,8 @@ function IntegrationFlow() {
       <div aria-hidden="true" className="my-2 ml-[1.4rem] h-3.5 w-px bg-line" />
 
       <div className="flex items-center gap-2.5 font-mono text-caption-sm-regular">
-        <span className="rounded-[5px] bg-ink/6 px-1.5 py-0.5 text-ink">WS</span>
-        <span className="truncate text-ink-soft">timely/chat/engineering</span>
+        <span className="rounded-[5px] bg-accent-wash px-1.5 py-0.5 text-ink">WS</span>
+        <span className="min-w-0 break-all text-ink-soft">timely/chat/engineering</span>
         <span className="ml-auto flex shrink-0 items-center gap-1.5 text-ink-soft">
           <span className="size-1.5 rounded-full bg-live" />
           delivered
@@ -32,7 +32,7 @@ function IntegrationFlow() {
 
 export function CurrentlyCard({ className }: { className?: string }) {
   return (
-    <Card className={cn("flex flex-col p-4", className)}>
+    <Card className={cn("flex flex-col p-5", className)}>
       <div>
         <Pill icon={<IconTerminal />}>Currently building</Pill>
       </div>
@@ -50,8 +50,7 @@ export function CurrentlyCard({ className }: { className?: string }) {
       <div className="mt-6">
         <IntegrationFlow />
         <p className="mt-2.5 text-caption-sm-regular text-ink-soft">
-          Build notifications post straight into internal chat, over a
-          token-bound slug rather than a user session.
+          A Jenkins webhook sends each build result to the engineering chat.
         </p>
       </div>
 
