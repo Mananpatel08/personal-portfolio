@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
@@ -55,11 +56,12 @@ export function SiteHeader() {
           : "border-b border-transparent",
       )}
     >
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5 sm:px-8 lg:px-10">
+      <div className="mx-auto flex h-16 sm:h-20 max-w-[1200px] items-center justify-between px-5 sm:px-8 lg:px-10">
         <Link
           href="/"
-          className="group flex items-center gap-2.5 text-body-xs-semibold text-ink"
+          className="group flex items-center gap-2.5 text-body-md-semibold text-ink"
         >
+          <Image src="/icon.svg" alt="" width={32} height={32} unoptimized />
           <span className="ulink">{profile.name}</span>
         </Link>
 
@@ -70,9 +72,9 @@ export function SiteHeader() {
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
               className={cn(
-                "rounded-full px-3 py-1.5 text-body-2xs-regular transition-colors duration-300",
+                "rounded-full px-3 py-2 text-body-sm-medium transition-colors duration-300",
                 isActive(item.href)
-                  ? "text-ink"
+                  ? "bg-chip text-ink"
                   : "text-ink-soft hover:text-ink",
               )}
             >
@@ -118,7 +120,7 @@ export function SiteHeader() {
                 href={item.href}
                 className={cn(
                   "rise-in border-b border-line py-4 text-h2-medium",
-                  isActive(item.href) ? "text-ink" : "text-ink-faint",
+                  isActive(item.href) ? "bg-chip text-ink" : "text-ink-faint",
                 )}
                 style={{ animationDelay: `${i * 45}ms` }}
               >

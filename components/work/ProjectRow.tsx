@@ -10,27 +10,27 @@ import { ProjectCover } from "./ProjectCover";
  */
 export function ProjectRow({ project }: { project: Project }) {
   return (
-    <li className="border-t border-line">
+    <li className="md:first:col-span-2">
       <Link
         href={`/work/${project.slug}`}
-        className="group -mx-5 grid grid-cols-1 gap-6 rounded-[14px] px-5 py-8 transition-colors duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:bg-surface sm:grid-cols-12 sm:items-center sm:gap-8 sm:py-9"
+        className="group grid gap-4"
       >
-        <div className="flex items-center gap-3 sm:col-span-2 sm:block sm:self-start sm:pt-1">
+        <div className="flex items-center gap-3">
           <span className="font-mono text-caption-sm-regular tabular-nums text-ink-soft">
             {project.year}
           </span>
-          <span className="text-caption-sm-regular text-ink-soft sm:mt-2 sm:block">
+          <span className="text-caption-sm-regular text-ink-soft">
             {project.context}
           </span>
         </div>
 
-        <div className="sm:col-span-6 lg:col-span-5">
+        <div className="min-w-0">
           <h3 className="flex items-start gap-2 text-h2-medium text-ink sm:text-h1-medium">
             <span className="ulink">{project.name}</span>
             <IconArrow
               width={15}
               height={15}
-              className="mt-2 shrink-0 text-ink-faint opacity-0 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
+              className="mt-2 shrink-0 text-ink-faint opacity-80 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
             />
           </h3>
           <p className="mt-3 max-w-[44ch] text-body-sm-regular text-ink-soft">
@@ -43,8 +43,8 @@ export function ProjectRow({ project }: { project: Project }) {
           </ul>
         </div>
 
-        <div className="sm:col-span-4 sm:col-start-9">
-          <ProjectCover kind={project.cover} />
+        <div className="-order-1">
+          <ProjectCover kind={project.cover} className="max-h-[26rem]" />
         </div>
       </Link>
     </li>

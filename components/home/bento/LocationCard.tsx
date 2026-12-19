@@ -38,8 +38,8 @@ function CityMap() {
         </g>
       </g>
       {/* Here */}
-      <circle cx="160" cy="116" r="9" className="fill-accent/12" />
-      <circle cx="160" cy="116" r="3" className="fill-accent" />
+      <circle cx="160" cy="116" r="13" className="fill-accent/12" />
+      <circle cx="160" cy="116" r="4" className="fill-accent" />
     </svg>
   );
 }
@@ -48,7 +48,7 @@ export function LocationCard({ className }: { className?: string }) {
   return (
     <Card
       className={cn(
-        "relative flex min-h-[15rem] flex-col justify-end p-4",
+        "relative flex min-h-[15rem] flex-col justify-end p-5",
         className,
       )}
     >
@@ -58,7 +58,7 @@ export function LocationCard({ className }: { className?: string }) {
         className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-surface via-surface/90 to-transparent"
       />
 
-      <div className="absolute top-4 left-4">
+      <div className="absolute top-5 left-5">
         <Pill icon={<IconPin />} tone="light">Based in</Pill>
       </div>
 

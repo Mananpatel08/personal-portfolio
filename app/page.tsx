@@ -15,18 +15,18 @@ export default function HomePage() {
       <Hero />
       <Bento />
 
-      <Container className="mt-28 sm:mt-36">
+      <Container className="mt-20 sm:mt-28">
         <section aria-labelledby="selected-work">
           <SectionHeader
             title={
               <span id="selected-work">
-                Things I&rsquo;ve built, and what made them interesting.
+                Selected work
               </span>
             }
             action={<ArrowLink href="/work">All work</ArrowLink>}
           />
 
-          <ul className="mt-12 border-b border-line sm:mt-14">
+          <ul className="mt-8 grid gap-10 md:grid-cols-2">
             {selected.map((project) => (
               <ProjectRow key={project.slug} project={project} />
             ))}
@@ -34,7 +34,7 @@ export default function HomePage() {
         </section>
       </Container>
 
-      <div className="mt-28 sm:mt-36">
+      <div className="mt-20 sm:mt-28">
         <ContactBand />
       </div>
     </>

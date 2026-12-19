@@ -6,7 +6,7 @@ import { LocalTime } from "@/components/ui/LocalTime";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-28 border-t border-line sm:mt-40">
+    <footer className="mt-20 border-t border-line sm:mt-28">
       <Container className="py-12 sm:py-16">
         <div className="flex flex-col gap-10 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-xs">
@@ -51,7 +51,7 @@ export function SiteFooter() {
 
         <div className="mt-14 flex flex-col gap-2 border-t border-line pt-6 text-caption-sm-regular text-ink-soft sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {profile.name}</p>
-          <p className="font-mono">Next.js · TypeScript · Tailwind</p>
+          <a href="#top" className="ulink w-fit text-ink">Back to top ↑</a>
         </div>
       </Container>
     </footer>

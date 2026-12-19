@@ -39,13 +39,13 @@ export default function ExperiencePage() {
                   <p className="font-mono text-caption-sm-regular tabular-nums text-ink-soft">
                     {formatRange(entry.start, entry.end)}
                   </p>
-                  <p className="mt-3 text-caption-sm-regular text-ink-faint">
+                  <p className="mt-3 text-caption-sm-regular text-ink-soft">
                     {entry.location}
                   </p>
                 </div>
 
                 <div className="lg:col-span-8 lg:col-start-5">
-                  <h2 className="text-h2-medium text-ink">{entry.org}</h2>
+                  <h2 className="text-h2-semibold text-ink">{entry.org}</h2>
                   <p className="mt-2 text-h5-medium text-ink-soft">{entry.role}</p>
                   <p className="mt-5 max-w-[60ch] text-body-md-regular text-ink-soft">
                     {entry.summary}
@@ -56,11 +56,11 @@ export default function ExperiencePage() {
                       {entry.highlights.map((item) => (
                         <li
                           key={item}
-                          className="flex max-w-[62ch] gap-3 text-body-sm-regular text-ink-soft"
+                          className="flex max-w-[62ch] gap-3 text-body-md-regular text-ink-soft"
                         >
                           <span
                             aria-hidden="true"
-                            className="mt-[0.7em] size-1 shrink-0 rounded-full bg-ink-faint"
+                            className="mt-[0.7em] size-1 shrink-0 rounded-full bg-accent"
                           />
                           {item}
                         </li>
@@ -89,7 +89,7 @@ export default function ExperiencePage() {
                             <IconArrow
                               width={13}
                               height={13}
-                              className="mt-0.5 shrink-0 text-ink-faint transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                              className="mt-0.5 shrink-0 text-ink-soft transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                             />
                           </Link>
                         ))}
