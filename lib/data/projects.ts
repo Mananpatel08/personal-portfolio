@@ -25,6 +25,7 @@ export type Project = {
   context: "Client work" | "Personal" | "Open source";
   /** One or two lines, used on cards. */
   summary: string;
+  homeSummary?: string;
   stack: string[];
   cover: CoverKind;
   /** Layout weight on the work archive. */
@@ -41,6 +42,8 @@ export const projects: Project[] = [
   {
     slug: "timely",
     name: "Timely",
+    homeSummary:
+      "A team of 40–50 people uses Timely daily to manage projects and client relationships. They can log hours, chat in real time and deploy updates from the same workspace.",
     short: "PM & CRM",
     tagline: "Project management & CRM, in one system",
     year: "2025",
@@ -135,6 +138,8 @@ export const projects: Project[] = [
   {
     slug: "rfnb",
     name: "RFNB",
+    homeSummary:
+      "UK brokers use RFNB to track loan applications while keeping each firm’s records separate. They can pause at any of the 13 steps and pick up where they left off.",
     short: "Loan management",
     tagline: "Multi-tenant loan management for UK brokers",
     year: "2025",
@@ -229,6 +234,8 @@ export const projects: Project[] = [
   {
     slug: "mssql2mysql",
     name: "mssql2mysql",
+    homeSummary:
+      "A command-line tool that moves data from SQL Server to MySQL using a single YAML file. It preserves keys, copies large tables in batches and shows progress for each table.",
     short: "Migration CLI",
     tagline: "Config-driven SQL Server → MySQL migration CLI",
     year: "2025",

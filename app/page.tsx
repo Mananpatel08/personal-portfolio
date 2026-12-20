@@ -2,7 +2,6 @@ import { Container } from "@/components/layout/Container";
 import { Hero } from "@/components/home/Hero";
 import { Bento } from "@/components/home/Bento";
 import { ContactBand } from "@/components/home/ContactBand";
-import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { ProjectRow } from "@/components/work/ProjectRow";
 import { featuredProjects } from "@/lib/data/projects";
@@ -17,16 +16,14 @@ export default function HomePage() {
 
       <Container className="mt-20 sm:mt-28">
         <section aria-labelledby="selected-work">
-          <SectionHeader
-            title={
-              <span id="selected-work">
-                Selected work
-              </span>
-            }
-            action={<ArrowLink href="/work">All work</ArrowLink>}
-          />
+          <div className="flex items-center justify-between gap-3">
+            <h2 id="selected-work" className="text-h3-medium sm:text-h2-medium">
+              Selected work
+            </h2>
+            <ArrowLink href="/work">All work</ArrowLink>
+          </div>
 
-          <ul className="mt-8 grid gap-10 md:grid-cols-2">
+          <ul className="mt-6 grid gap-3 sm:mt-8 sm:gap-4 lg:gap-5">
             {selected.map((project) => (
               <ProjectRow key={project.slug} project={project} />
             ))}
