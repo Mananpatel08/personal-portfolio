@@ -1,0 +1,56 @@
+.cover {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 160 / 98;
+  width: 100%;
+  border-radius: var(--radius-feature);
+  background: linear-gradient(130deg, #c0cfee, #e4eafa 52%, #a7bae5);
+  color: #202124;
+}
+.cover > div {
+  position: absolute;
+  background: white;
+  border-radius: 1.2em;
+  overflow: hidden;
+  box-shadow: 0 1.4em 3em -.6em #22386935, 0 .1em .4em #24395a12;
+  font-size: 1.27cqw;
+  line-height: 1.4;
+}
+.projects { left: 7%; top: 7%; width: 79%; height: 77%; }
+.bar, .tabs { padding: .85em 1.6em; border-bottom: 1px solid #e5e5e5; }
+.bar { background: #f4f4f5; }
+.bar span { margin-left: 17%; padding: .25em 8em .25em 1em; color: #858993; background: white; border: 1px solid #ddd; border-radius: .45em; }
+.tabs b { background: #f2f2f2; padding: .4em .65em; border-radius: .4em; }
+.content { padding: 1.3em 1.6em; }
+.metrics { display: flex; gap: .65em; color: #565963; }
+.metrics div { flex: 1; border: 1px solid #e4e5e7; padding: .75em; border-radius: .7em; }
+.metrics strong { display: block; font-size: 1.45em; color: #18191c; }
+.cover h3 { font-size: 1.22em; font-weight: 600; }
+.content h3 { margin: .9em 0 .5em; }
+.chart { display: flex; gap: 2em; align-items: center; }
+.ring {
+  width: 9em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(from 105deg,#559e61 71.5%,white 71.5% 72%,#ee9f23 72% 86.5%,white 86.5% 87%,#3971ed 87% 93.5%,white 93.5% 94%,#c7cbd0 94% 99.5%,white 99.5%);
+  mask-image: radial-gradient(closest-side,transparent 61%,black 62%);
+}
+.chart > div + div { width: 13em; }
+.chart b, .cover small, .chat footer b { float: right; }
+.chart i { display: inline-block; width: .75em; height: .75em; margin-right: .65em; border-radius: .15em; }
+.chart > div > div { line-height: 1.95; }
+.cover small { font-size: .8em; font-weight: 500; color: #666b76; }
+.cover .sales { font-size: 1.45cqw; left: 3.5%; bottom: 4%; width: 50%; padding: 1.1em; }
+.sales .metrics { margin: .8em 0; font-size: .9em; }
+.sales .metrics div:first-child { flex: 1.4; }
+.invoice { padding-top: .5em; }
+.invoice small { font-size: .95em; }
+.cover .chat { right: 3.5%; bottom: 10%; width: 39%; padding: 1.2em; font-size: 1.5cqw; }
+.chat h3 { padding-bottom: .7em; border-bottom: 1px solid #eee; margin-bottom: .8em; }
+.chat h3 small { font-size: .69em; }
+.chat i, .invoice i { display: inline-block; text-align: center; width: 2em; line-height: 2; border-radius: 50%; color: white; background: #264da5; font-size: .85em; font-style: normal; margin-right: .55em; }
+.invoice i { background: #357369; }
+.chat p { width: fit-content; background: #f3f3f4; padding: .58em .85em; margin-top: .7em; border-radius: .9em; }
+.chat p:nth-of-type(2) { margin-left: auto; background: #345ed2; color: white; }
+.chat footer { margin-top: 1.3em; padding: .65em; border: 1px solid #ddd; color: #898989; border-radius: .65em; }

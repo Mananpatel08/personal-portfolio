@@ -1,11 +1,11 @@
 export type CoverKind =
-  | "realtime"
+  | "timely"
   | "steps"
   | "migrate"
-  | "transcribe"
-  | "agent"
-  | "inventory"
-  | "render";
+  | "vidnote"
+  | "aizen"
+  | "sage"
+  | "inkture";
 
 export type CaseSection = {
   title: string;
@@ -28,7 +28,7 @@ export type Project = {
   stack: string[];
   cover: CoverKind;
   /** Layout weight on the work archive. */
-  scale: "feature" | "wide" | "standard";
+  scale: "feature" | "wide";
   featured: boolean;
   links?: { label: string; href: string }[];
   /** Quiet factual details. Never presented as a stats bar. */
@@ -56,7 +56,7 @@ export const projects: Project[] = [
       "JWT",
       "Paramiko",
     ],
-    cover: "realtime",
+    cover: "timely",
     scale: "feature",
     featured: true,
     facts: [
@@ -325,8 +325,8 @@ export const projects: Project[] = [
     summary:
       "A two-part campaign platform: a public ordering site and an internal admin panel, with role-scoped permissions, bulk order import and inventory that keeps itself honest.",
     stack: ["Django REST Framework", "PostgreSQL", "Celery", "Django Groups"],
-    cover: "inventory",
-    scale: "standard",
+    cover: "sage",
+    scale: "wide",
     featured: false,
     sections: [
       {
@@ -391,7 +391,7 @@ export const projects: Project[] = [
     summary:
       "A pipeline that turns a lecture recording into readable notes: FFmpeg for audio, Whisper for transcription, then AI structuring — with live Markdown preview and PDF export.",
     stack: ["FastAPI", "Whisper", "FFmpeg", "React", "Docker Compose"],
-    cover: "transcribe",
+    cover: "vidnote",
     scale: "wide",
     featured: true,
     sections: [
@@ -457,8 +457,8 @@ export const projects: Project[] = [
     summary:
       "A conversational assistant that answers from live web search rather than model memory, using a LangGraph ReAct agent to decide when searching is actually warranted.",
     stack: ["FastAPI", "LangChain", "LangGraph", "React", "Groq", "Docker"],
-    cover: "agent",
-    scale: "standard",
+    cover: "aizen",
+    scale: "wide",
     featured: false,
     sections: [
       {
@@ -521,8 +521,8 @@ export const projects: Project[] = [
     summary:
       "The complete backend for a cross-platform mobile app that visualises custom prints on a photo of your wall, with dimension-based pricing and push notifications.",
     stack: ["Django REST Framework", "Firebase FCM", "PostgreSQL"],
-    cover: "render",
-    scale: "standard",
+    cover: "inkture",
+    scale: "wide",
     featured: false,
     sections: [
       {

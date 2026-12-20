@@ -4,7 +4,6 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { ContactBand } from "@/components/home/ContactBand";
 import { ProjectFeature } from "@/components/work/ProjectFeature";
 import { ProjectCard } from "@/components/work/ProjectCard";
-import { ProjectCompact } from "@/components/work/ProjectCompact";
 import { projects } from "@/lib/data/projects";
 
 export const metadata: Metadata = {
@@ -16,7 +15,6 @@ export const metadata: Metadata = {
 export default function WorkPage() {
   const features = projects.filter((p) => p.scale === "feature");
   const cards = projects.filter((p) => p.scale === "wide");
-  const compact = projects.filter((p) => p.scale === "standard");
 
   return (
     <>
@@ -45,12 +43,6 @@ export default function WorkPage() {
           <div className="grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2">
             {cards.map((project) => (
               <ProjectCard key={project.slug} project={project} />
-            ))}
-          </div>
-
-          <div className="mt-14 grid grid-cols-1 gap-4 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3">
-            {compact.map((project) => (
-              <ProjectCompact key={project.slug} project={project} />
             ))}
           </div>
         </div>

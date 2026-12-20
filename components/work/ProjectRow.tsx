@@ -44,7 +44,7 @@ export function ProjectRow({ project }: { project: Project }) {
         </div>
 
         <div className="-order-1">
-          <ProjectCover kind={project.cover} className="max-h-[26rem]" />
+          <ProjectCover kind={project.cover} className={project.cover === "timely" ? undefined : "max-h-[26rem]"} />
         </div>
       </Link>
     </li>

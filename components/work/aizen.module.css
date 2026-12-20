@@ -1,0 +1,28 @@
+.light {
+  width: 100%;
+  position: relative;
+  container-type: inline-size;
+  overflow: hidden;
+  aspect-ratio: 160 / 98;
+  border-radius: var(--radius-feature);
+  display: grid;
+  place-items: center;
+}
+.light > div {
+  border-radius: 2.4cqw;
+  box-shadow: 0 2cqw 4cqw -.8cqw #27124b38;
+  font-size: 2.7cqw;
+  line-height: 1.45;
+}
+.light i {
+  display: block;
+  background: url('/aizen-mark.svg') center / contain no-repeat;
+  aspect-ratio: 1;
+}
+.light { background: #e5e1ec; }
+.light > div { background: #fefeff; width: 79cqw; padding: 4cqw; color: #262230; }
+.light header { display: flex; align-items: center; gap: 1.4cqw; font-weight: 600; font-size: 3.4cqw; }
+.light i { width: 4cqw; }
+.light p, .light > div > div { padding: 1.8cqw 2.6cqw; border-radius: 2cqw; }
+.light p { margin: 3cqw 0 2cqw auto; background: #7336d7; color: white; width: fit-content; border-top-right-radius: .4cqw; }
+.light > div > div { background: #f2f1f6; width: 54cqw; border-top-left-radius: .4cqw; }

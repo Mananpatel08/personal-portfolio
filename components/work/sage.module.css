@@ -1,0 +1,61 @@
+.cover {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 160 / 98;
+  width: 100%;
+  border-radius: var(--radius-feature);
+  overflow: hidden;
+  background: linear-gradient(130deg, #c7dbce, #e6efe4 52%, #afcbbd);
+}
+.cover > div {
+  position: absolute;
+  border-radius: 1.65cqw;
+  box-shadow: 0 2cqw 4cqw -.8cqw #173b2c40, 0 .15cqw .5cqw #173b2c15;
+  overflow: hidden;
+  font-size: 1.32cqw;
+  line-height: 1.4;
+}
+.store {
+  left: 5%;
+  top: 8%;
+  width: 77%;
+  height: 82%;
+  color: white;
+  background: radial-gradient(ellipse at 100% 0%, #00884b, transparent 47%),
+    radial-gradient(ellipse at 0% 0%, #344914, transparent 32%), #030504;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 2.3cqw;
+  background: #171918;
+  color: white;
+  padding: .85cqw 2.5cqw;
+}
+.nav strong { margin-right: auto; color: #00de72; font-size: 2.5cqw; letter-spacing: -.06em; }
+.cover b { display: inline-block; border-radius: 5em; padding: .55em 1.3em; color: #111; background: white; font-weight: 600; }
+.hero { text-align: center; padding: 3.6cqw 0; }
+.hero h3 { font-size: 3.55cqw; font-weight: 700; letter-spacing: -.035em; }
+.hero p { margin: .7cqw 0 1.6cqw; color: #e1e5e2; font-size: 1.5cqw; }
+.products { display: flex; gap: 1cqw; margin-left: 3cqw; }
+.products > div { width: 14cqw; background: white; color: black; text-align: center; font-size: 1.22cqw; font-weight: 600; border-radius: 1cqw; overflow: hidden; }
+.photo { height: 14cqw; margin-bottom: .65cqw; background: url('/sage-workwear.webp') center / 300% auto; }
+.products b { display: block; background: black; color: white; margin: .65cqw; padding: .45em; }
+.admin { right: 4%; bottom: 6%; width: 42%; background: #f2f4f3; color: #151815; }
+.admin .nav { background: #050706; padding: .65cqw 1.6cqw; }
+.admin .nav strong { font-size: 2.1cqw; }
+.metrics { display: grid; grid-template-columns: repeat(3,1fr); margin: 1.2cqw; gap: .7cqw; }
+.metrics div {
+  background: radial-gradient(circle at 100% 20%, #16651d 25%, transparent 26%),
+    radial-gradient(circle at 80% 95%, #0b310c 24%, transparent 25%), #020602;
+  color: white;
+  border-radius: .7cqw;
+  padding: 1.2cqw .9cqw;
+  font-size: 1.18cqw;
+}
+.metrics strong { display: block; font-size: 2.1cqw; }
+.list { margin: 1.2cqw; background: white; padding: 1cqw 1.3cqw .4cqw; border-radius: .8cqw; }
+.list h3 { font-weight: 650; margin-bottom: .65cqw; font-size: 1.6cqw; }
+.list div { display: grid; grid-template-columns: 27% 1fr auto; align-items: center; padding: .85cqw 0; border-top: 1px solid #eee; }
+.list span:last-child { font-size: 1.12cqw; background: #dcf6e7; color: #14613b; border-radius: 2em; padding: .2em .75em; }
+.list div:first-of-type span:last-child { background: #fff2d4; color: #815509; }

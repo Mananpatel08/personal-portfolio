@@ -1,0 +1,96 @@
+.cover {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 160 / 98;
+  width: 100%;
+  border-radius: var(--radius-feature);
+  overflow: hidden;
+  background: linear-gradient(130deg, #eadde3, #f4ebee 52%, #dfc9d4);
+  color: white;
+}
+.laptop, .phone {
+  position: absolute;
+  background: white;
+  border-radius: 1.7cqw;
+  overflow: hidden;
+  box-shadow: 0 2cqw 4.2cqw -.85cqw #5830492b, 0 .14cqw .56cqw #58304912;
+}
+.laptop { top: 9%; left: 6%; width: 79%; }
+.screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(90deg,#0008,transparent 66%), url('/inkture-mural.webp') center / cover;
+  padding: 1.2cqw 3cqw;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .55cqw .9cqw;
+  font-size: 1.05cqw;
+  background: #09090bd9;
+  border-radius: .8cqw;
+}
+.nav strong { display: flex; align-items: center; gap: .5cqw; font-size: 1.65cqw; }
+.nav strong::before {
+  content: "";
+  width: 1.4cqw;
+  height: 1.4cqw;
+  border-radius: 0 60% 60%;
+  transform: rotate(45deg);
+  background: linear-gradient(100deg,#ff1987,#70239d,#45dafa);
+}
+.links { display: flex; gap: 2cqw; white-space: nowrap; }
+.links span:first-child { color: #fd378a; }
+.cover b {
+  display: block;
+  padding: .65cqw 1.4cqw;
+  border-radius: .5cqw;
+  background: linear-gradient(110deg,#fc1583,#dd173c);
+  font-size: 1.12cqw;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.pitch {
+  margin: 9cqw 0 0 3cqw;
+  font-size: 4.75cqw;
+  line-height: 1.04;
+  letter-spacing: -.055em;
+  font-weight: 750;
+}
+.pitch b { width: fit-content; margin-top: 3cqw; padding: 1.1cqw 2cqw; }
+.pitch mark { background: #ee157a; color: white; padding-inline: .25cqw; }
+.pitch span { color: #81e2fc; }
+.title { font-weight: 600; }
+.wall { margin: 1.5cqw 0; padding: 3.6cqw .9cqw 5cqw; background: linear-gradient(165deg,#f7ede0,#aea59a 80%,#7d5a44 80%); border-radius: .65cqw; }
+.wall div { aspect-ratio: 16/9; background: url('/inkture-mural.webp') center / cover; outline: .12cqw dashed white; }
+.size { margin: .5cqw 0 1.4cqw; font-weight: 600; }
+.browser {
+  position: relative;
+  background: #faf9fa;
+  color: #645a60;
+  font-size: 1.35cqw;
+  line-height: 4.1cqw;
+  text-align: center;
+}
+.browser::before {
+  content: "";
+  position: absolute;
+  left: 1.65cqw;
+  top: 1.55cqw;
+  width: 1cqw;
+  height: 1cqw;
+  border-radius: 50%;
+  background: #cdbfc5;
+  box-shadow: 1.7cqw 0 #d8cfd3, 3.4cqw 0 #e2dade;
+}
+.phone {
+  right: 5%;
+  bottom: 6%;
+  width: 23%;
+  padding: 1.6cqw;
+  font-size: 1.55cqw;
+  color: #282127;
+}
+.phone small { color: #71666b; }
+.phone b { text-align: center; padding: 1cqw; color: white; font-size: 1.35cqw; }
