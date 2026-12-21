@@ -7,14 +7,9 @@ import { IconRoute } from "@/components/ui/icons";
 import { approach } from "@/lib/data/approach";
 import { cn } from "@/lib/utils";
 
-/**
- * The one genuinely interactive card. The active segment grows to reveal its
- * title, so the control explains itself without needing four labels at once.
- */
 export function ApproachCard({ className }: { className?: string }) {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const step = approach[active];
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     const delta =
@@ -27,31 +22,52 @@ export function ApproachCard({ className }: { className?: string }) {
   };
 
   return (
-    <Card className={cn("flex flex-col p-4", className)}>
+    <Card className={cn("flex min-h-[20rem] flex-col p-5 lg:min-h-0", className)}>
       <div>
         <Pill icon={<IconRoute />}>How I work</Pill>
       </div>
 
-      <div
-        key={step.id}
-        id={`approach-panel-${step.id}`}
-        role="tabpanel"
-        aria-labelledby={`approach-tab-${step.id}`}
-        tabIndex={0}
-        className="step-in mt-6 flex-1 focus-visible:outline-none"
-      >
-        <h2 className="text-h2-medium text-ink">
-          <span className="tabular-nums">{step.id}</span> {step.title}
-        </h2>
-        <p className="mt-3 max-w-[54ch] text-body-sm-regular text-ink-soft">{step.body}</p>
+      {/* Share one grid cell so even the longest step leaves the tabs in place. */}
+      <div className="mt-auto grid items-end pt-10 lg:pt-6">
+        {approach.map((step, i) => (
+          <div
+            key={step.id}
+            id={`approach-panel-${step.id}`}
+            role="tabpanel"
+            aria-labelledby={`approach-tab-${step.id}`}
+            inert={i !== active}
+            aria-hidden={i !== active}
+            tabIndex={0}
+            className={cn(
+              "col-start-1 row-start-1 transition-[opacity,translate] ease-soft",
+              i === active
+                ? "translate-y-0 opacity-100 motion-safe:delay-100 duration-300"
+                : "-translate-y-2 opacity-0 duration-100",
+            )}
+          >
+            <h2 className="text-h2-medium text-ink">
+              {step.id}&nbsp;{step.title}
+            </h2>
+            <p className="mt-2 text-body-sm-regular text-ink-soft">{step.body}</p>
+          </div>
+        ))}
       </div>
 
       <div
         role="tablist"
         aria-label="How I work"
         onKeyDown={onKeyDown}
-        className="mt-7 flex rounded-full bg-chip p-[3px]"
+        className="relative mt-5 flex rounded-full bg-chip p-[3px]"
       >
+        <div aria-hidden="true" className="absolute inset-[3px]">
+          <div
+            className="h-full rounded-full bg-ink transition-transform duration-400 ease-soft"
+            style={{
+              width: `${100 / approach.length}%`,
+              transform: `translateX(${active * 100}%)`,
+            }}
+          />
+        </div>
         {approach.map((s, i) => {
           const selected = i === active;
           return (
@@ -68,9 +84,9 @@ export function ApproachCard({ className }: { className?: string }) {
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(i)}
               className={cn(
-                "flex h-10 flex-1 items-center justify-center rounded-full text-body-2xs-medium whitespace-nowrap transition-colors duration-300",
+                "relative flex h-10 flex-1 items-center justify-center rounded-full text-body-2xs-medium min-w-0 transition-colors duration-300",
                 selected
-                  ? "bg-ink text-paper"
+                  ? "text-paper"
                   : "text-ink-soft hover:text-ink",
               )}
             >

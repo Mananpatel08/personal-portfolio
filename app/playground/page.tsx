@@ -23,9 +23,9 @@ export default function PlaygroundPage() {
         <ul className="grid grid-cols-1 items-start gap-4 md:grid-cols-2">
           {fragments.map((fragment, i) => (
             <li key={fragment.id}>
-              <article className="card card-hover p-6 sm:p-7">
+              <article className="card p-6 sm:p-7">
                 <div className="flex items-center justify-between gap-4">
-                  <span className="font-mono text-caption-sm-regular tabular-nums text-ink-faint">
+                  <span className="font-mono text-caption-sm-regular tabular-nums text-accent">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   {fragment.fromSlug ? (
@@ -49,8 +49,8 @@ export default function PlaygroundPage() {
                 </p>
 
                 {fragment.snippet ? (
-                  <div className="well mt-6 overflow-x-auto p-3.5 hide-scrollbar">
-                    <code className="font-mono text-caption-sm-regular whitespace-pre text-ink-soft">
+                  <div className="mt-6 overflow-x-auto rounded-inner bg-ink p-4">
+                    <code className="font-mono text-caption-sm-regular whitespace-pre text-paper">
                       {fragment.snippet}
                     </code>
                   </div>

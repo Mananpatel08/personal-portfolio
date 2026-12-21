@@ -5,73 +5,29 @@ import { LocalTime } from "@/components/ui/LocalTime";
 import { profile } from "@/lib/data/profile";
 import { cn } from "@/lib/utils";
 
-/**
- * An abstract of Ahmedabad rather than a map tile: ring roads, radials, and
- * the Sabarmati running north to south. Drawn, so it costs nothing to load and
- * sits inside the palette instead of fighting it.
- */
-function CityMap() {
-  return (
-    <svg
-      viewBox="0 0 320 240"
-      preserveAspectRatio="xMidYMid slice"
-      aria-hidden="true"
-      className="absolute inset-0 size-full text-ink"
-    >
-      <g fill="none" stroke="currentColor" strokeLinecap="round">
-        {/* River */}
-        <path
-          d="M150 -20C142 30 168 62 152 100c-14 34 18 68 4 162"
-          strokeWidth="7"
-          opacity="0.06"
-        />
-        <g strokeWidth="1" opacity="0.1">
-          {/* Ring road */}
-          <path d="M160 26c72 0 126 36 126 90 0 58-58 90-126 90S34 174 34 116c0-54 56-90 126-90Z" />
-          {/* Arterials — only four, so it reads as a city rather than a target */}
-          <path d="M160 116V-10M160 116l170-56M160 116l28 146M160 116L14 194" />
-        </g>
-        <g strokeWidth="0.9" opacity="0.09">
-          {/* Blocks */}
-          <path d="M198 44l64 58M220 34l64 58M56 148l62 52M36 128l62 52M208 146h62M208 168h50M208 190h38M92 58h46M100 42h38M74 76h44" />
-          <path d="M196 62v70M218 74v54M74 60v52M96 40v54" />
-        </g>
-      </g>
-      {/* Here */}
-      <circle cx="160" cy="116" r="9" className="fill-accent/12" />
-      <circle cx="160" cy="116" r="3" className="fill-accent" />
-    </svg>
-  );
-}
-
 export function LocationCard({ className }: { className?: string }) {
+  const { city, region, country, offset } = profile.location;
+
   return (
-    <Card
-      className={cn(
-        "relative flex min-h-[15rem] flex-col justify-end p-4",
-        className,
-      )}
-    >
-      <CityMap />
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-surface via-surface/90 to-transparent"
-      />
+    <Card className={cn("flex min-h-[15rem] p-2", className)}>
+      <div className="relative grid flex-1 place-items-center overflow-hidden rounded-lg bg-[url('/ahmedabad.webp')] bg-cover bg-center">
+        <div className="absolute top-3 left-3">
+          <Pill icon={<IconPin />} tone="light">Based in</Pill>
+        </div>
 
-      <div className="absolute top-4 left-4">
-        <Pill icon={<IconPin />} tone="light">Based in</Pill>
-      </div>
+        <div className="bg-radial from-surface via-surface/85 to-transparent px-4 py-6 text-center text-ink-soft">
+          <h2 className="text-h2-medium">{city}</h2>
+          <p className="mt-1 text-body-2xs-regular">{region}, {country}</p>
+        </div>
 
-      <div className="relative">
-        <h2 className="text-h2-medium text-ink">
-          {profile.location.city}
-        </h2>
-        <p className="mt-1.5 text-body-2xs-regular text-ink-soft">
-          {profile.location.region}, {profile.location.country}
+        <p className="absolute bottom-9 rounded-full bg-surface/95 px-3 py-1 font-mono text-caption-sm-regular tabular-nums text-ink-soft">
+          <LocalTime /> {offset}
         </p>
-        <p className="mt-0.5 font-mono text-caption-sm-regular tabular-nums text-ink-soft">
-          <LocalTime /> {profile.location.offset}
-        </p>
+        <div className="absolute inset-x-0 bottom-0 flex flex-wrap justify-center gap-x-1 bg-surface/90 px-1 text-[10px] text-ink-soft [&_a:hover]:underline">
+          <a href="https://openfreemap.org/">OpenFreeMap</a>
+          <a href="https://openmaptiles.org/">© OpenMapTiles</a>
+          <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
+        </div>
       </div>
     </Card>
   );

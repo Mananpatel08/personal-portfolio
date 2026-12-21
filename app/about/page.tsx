@@ -34,7 +34,7 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-14">
           <div className="space-y-6 lg:col-span-7">
             {profile.about.map((paragraph, i) => (
-              <p key={i} className="max-w-[62ch] text-body-md-regular text-ink-soft">
+              <p key={i} className="max-w-[60ch] text-body-md-regular text-ink sm:text-[17px] sm:leading-7">
                 {paragraph}
               </p>
             ))}
@@ -45,7 +45,7 @@ export default function AboutPage() {
               <dl className="space-y-5">
                 <div>
                   <dt className="text-caption-sm-regular text-ink-soft">Currently</dt>
-                  <dd className="mt-1.5 text-body-2xs-regular text-ink">
+                  <dd className="mt-1.5 text-body-sm-medium text-ink">
                     {current.role}, {current.org}
                   </dd>
                   <dd className="mt-0.5 font-mono text-caption-sm-regular text-ink-soft">
@@ -54,7 +54,7 @@ export default function AboutPage() {
                 </div>
                 <div className="border-t border-line pt-5">
                   <dt className="text-caption-sm-regular text-ink-soft">Based in</dt>
-                  <dd className="mt-1.5 text-body-2xs-regular text-ink">
+                  <dd className="mt-1.5 text-body-sm-medium text-ink">
                     {profile.location.city}, {profile.location.country}
                   </dd>
                   <dd className="mt-0.5 font-mono text-caption-sm-regular tabular-nums text-ink-soft">
@@ -63,7 +63,7 @@ export default function AboutPage() {
                 </div>
                 <div className="border-t border-line pt-5">
                   <dt className="text-caption-sm-regular text-ink-soft">Studied</dt>
-                  <dd className="mt-1.5 text-body-2xs-regular text-ink">
+                  <dd className="mt-1.5 text-body-sm-medium text-ink">
                     {experience[1].role}
                   </dd>
                   <dd className="mt-0.5 font-mono text-caption-sm-regular text-ink-soft">
@@ -75,7 +75,7 @@ export default function AboutPage() {
                   <dd className="mt-1.5">
                     <a
                       href={`mailto:${profile.email}`}
-                      className="text-body-2xs-regular text-ink transition-colors hover:text-accent"
+                      className="text-body-sm-medium text-ink transition-colors hover:text-accent"
                     >
                       <span className="ulink">{profile.email}</span>
                     </a>
@@ -103,8 +103,8 @@ export default function AboutPage() {
                       key={item}
                       className={
                         group.primary?.includes(item)
-                          ? "text-body-2xs-regular text-ink"
-                          : "text-body-2xs-regular text-ink-soft"
+                          ? "text-body-sm-medium text-ink"
+                          : "text-body-sm-medium text-ink-soft"
                       }
                     >
                       {item}
