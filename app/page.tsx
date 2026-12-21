@@ -1,6 +1,7 @@
 import { Container } from "@/components/layout/Container";
 import { Hero } from "@/components/home/Hero";
 import { Bento } from "@/components/home/Bento";
+import { WhatIBuild } from "@/components/home/WhatIBuild";
 import { ContactBand } from "@/components/home/ContactBand";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { ProjectRow } from "@/components/work/ProjectRow";
@@ -13,6 +14,10 @@ export default function HomePage() {
     <>
       <Hero />
       <Bento />
+
+      <Container className="mt-20 sm:mt-28">
+        <WhatIBuild />
+      </Container>
 
       <Container className="mt-20 sm:mt-28">
         <section aria-labelledby="selected-work">
