@@ -1,11 +1,11 @@
 export type CoverKind =
-  | "realtime"
+  | "timely"
   | "steps"
   | "migrate"
-  | "transcribe"
-  | "agent"
-  | "inventory"
-  | "render";
+  | "vidnote"
+  | "aizen"
+  | "sage"
+  | "inkture";
 
 export type CaseSection = {
   title: string;
@@ -25,10 +25,11 @@ export type Project = {
   context: "Client work" | "Personal" | "Open source";
   /** One or two lines, used on cards. */
   summary: string;
+  homeSummary?: string;
   stack: string[];
   cover: CoverKind;
   /** Layout weight on the work archive. */
-  scale: "feature" | "wide" | "standard";
+  scale: "feature" | "wide";
   featured: boolean;
   links?: { label: string; href: string }[];
   /** Quiet factual details. Never presented as a stats bar. */
@@ -41,6 +42,8 @@ export const projects: Project[] = [
   {
     slug: "timely",
     name: "Timely",
+    homeSummary:
+      "A team of 40–50 people uses Timely daily to manage projects and client relationships. They can log hours, chat in real time and deploy updates from the same workspace.",
     short: "PM & CRM",
     tagline: "Project management & CRM, in one system",
     year: "2025",
@@ -56,7 +59,7 @@ export const projects: Project[] = [
       "JWT",
       "Paramiko",
     ],
-    cover: "realtime",
+    cover: "timely",
     scale: "feature",
     featured: true,
     facts: [
@@ -135,6 +138,8 @@ export const projects: Project[] = [
   {
     slug: "rfnb",
     name: "RFNB",
+    homeSummary:
+      "UK brokers use RFNB to track loan applications while keeping each firm’s records separate. They can pause at any of the 13 steps and pick up where they left off.",
     short: "Loan management",
     tagline: "Multi-tenant loan management for UK brokers",
     year: "2025",
@@ -229,6 +234,8 @@ export const projects: Project[] = [
   {
     slug: "mssql2mysql",
     name: "mssql2mysql",
+    homeSummary:
+      "A command-line tool that moves data from SQL Server to MySQL using a single YAML file. It preserves keys, copies large tables in batches and shows progress for each table.",
     short: "Migration CLI",
     tagline: "Config-driven SQL Server → MySQL migration CLI",
     year: "2025",
@@ -325,8 +332,8 @@ export const projects: Project[] = [
     summary:
       "A two-part campaign platform: a public ordering site and an internal admin panel, with role-scoped permissions, bulk order import and inventory that keeps itself honest.",
     stack: ["Django REST Framework", "PostgreSQL", "Celery", "Django Groups"],
-    cover: "inventory",
-    scale: "standard",
+    cover: "sage",
+    scale: "wide",
     featured: false,
     sections: [
       {
@@ -391,7 +398,7 @@ export const projects: Project[] = [
     summary:
       "A pipeline that turns a lecture recording into readable notes: FFmpeg for audio, Whisper for transcription, then AI structuring — with live Markdown preview and PDF export.",
     stack: ["FastAPI", "Whisper", "FFmpeg", "React", "Docker Compose"],
-    cover: "transcribe",
+    cover: "vidnote",
     scale: "wide",
     featured: true,
     sections: [
@@ -457,8 +464,8 @@ export const projects: Project[] = [
     summary:
       "A conversational assistant that answers from live web search rather than model memory, using a LangGraph ReAct agent to decide when searching is actually warranted.",
     stack: ["FastAPI", "LangChain", "LangGraph", "React", "Groq", "Docker"],
-    cover: "agent",
-    scale: "standard",
+    cover: "aizen",
+    scale: "wide",
     featured: false,
     sections: [
       {
@@ -521,8 +528,8 @@ export const projects: Project[] = [
     summary:
       "The complete backend for a cross-platform mobile app that visualises custom prints on a photo of your wall, with dimension-based pricing and push notifications.",
     stack: ["Django REST Framework", "Firebase FCM", "PostgreSQL"],
-    cover: "render",
-    scale: "standard",
+    cover: "inkture",
+    scale: "wide",
     featured: false,
     sections: [
       {

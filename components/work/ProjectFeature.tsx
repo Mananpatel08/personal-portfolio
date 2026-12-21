@@ -22,7 +22,7 @@ export function ProjectFeature({
         <div className={cn(reverse && "lg:order-2")}>
           <ProjectCover
             kind={project.cover}
-            className="rounded-feature transition-shadow duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:shadow-card"
+            className="rounded-feature"
           />
         </div>
 

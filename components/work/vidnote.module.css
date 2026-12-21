@@ -1,0 +1,66 @@
+.cover {
+  container-type: inline-size;
+  aspect-ratio: 160 / 98;
+  width: 100%;
+  border-radius: var(--radius-feature);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: linear-gradient(130deg, #dedfc3, #f3f3df 55%, #d4d9b7);
+}
+.panel {
+  --lime: #eaff42;
+  width: 84cqw;
+  padding: 3.6cqw 5cqw;
+  border-radius: 2cqw;
+  color: #f1f1ef;
+  background: #0a0a0a;
+  box-shadow: 0 2cqw 4cqw -.8cqw #393d1a42;
+  font: 1.35cqw/1.35 var(--font-mono);
+}
+.header, .tabs, .label, .file { display: flex; align-items: center; }
+.header { justify-content: space-between; }
+.panel strong, .generate { font-family: var(--font-sans); letter-spacing: -.04em; }
+.header strong {
+  display: flex;
+  align-items: center;
+  gap: .7em;
+  width: fit-content;
+  font-size: 3.2cqw;
+  line-height: 1;
+  font-weight: 700;
+  transform: scaleX(1.35);
+  transform-origin: left;
+}
+.header strong::before {
+  content: "";
+  width: .64cqw;
+  height: .86cqw;
+  background: var(--lime);
+  border-radius: 50%;
+}
+.panel p, .label, .tabs, .file small, .file span { color: #92928b; }
+.header p { margin-top: .55cqw; }
+.tabs { padding: .38cqw; background: #121212; border: 1px solid #272727; border-radius: 1cqw; }
+.tabs > * { padding: .55cqw 1.2cqw; }
+.tabs b, .generate { background: var(--lime); color: #090909; border-radius: .7cqw; }
+.label { gap: 1em; margin: 2.8cqw 0 1.1cqw; text-transform: uppercase; letter-spacing: .1em; font-size: 1.15cqw; }
+.label::after { content: ""; flex: 1; height: 1px; background: #282828; }
+.drop {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  height: 18cqw;
+  border: .16cqw dashed #383832;
+  border-radius: 1.2cqw;
+  background: radial-gradient(ellipse at top,#1a1b14,#111 80%);
+}
+.drop svg { width: 4.8cqw; padding: 1cqw; background: #20201d; border: 1px solid #31312c; border-radius: 1.3cqw; }
+.drop strong { font-size: 2.35cqw; margin: 1.3cqw 0 .45cqw; transform: scaleX(1.12); }
+.drop span { color: var(--lime); }
+.file { margin: 1.7cqw 0 1.3cqw; gap: 1.4cqw; padding: 1.1cqw 1.6cqw; background: #191919; border: 1px solid #282828; border-radius: 1cqw; }
+.file i { display: grid; place-items: center; width: 3.8cqw; height: 3.8cqw; background: #292b1c; border: 1px solid #51582b; border-radius: .8cqw; }
+.file i::after { content: ""; border-block: .7cqw solid transparent; border-left: 1.1cqw solid white; }
+.file small { display: block; }
+.file span { margin-left: auto; padding: .3em .9em; border: 1px solid #333; border-radius: .6cqw; font-size: 1.1cqw; }
+.generate { padding: 1.05cqw; text-align: center; font-size: 1.95cqw; font-weight: 700; }
