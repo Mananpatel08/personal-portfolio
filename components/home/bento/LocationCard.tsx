@@ -10,7 +10,11 @@ export function LocationCard({ className }: { className?: string }) {
 
   return (
     <Card className={cn("flex min-h-[15rem] p-2", className)}>
-      <div className="relative grid flex-1 place-items-center overflow-hidden rounded-lg bg-[url('/ahmedabad.webp')] bg-cover bg-center">
+      <div className="relative grid flex-1 place-items-center overflow-hidden isolate rounded-lg">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-[url('/ahmedabad.webp')] bg-cover bg-center dark:invert-[.93] dark:sepia-20"
+        />
         <div className="absolute top-3 left-3">
           <Pill icon={<IconPin />} tone="light">Based in</Pill>
         </div>

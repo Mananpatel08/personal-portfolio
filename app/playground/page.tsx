@@ -49,8 +49,8 @@ export default function PlaygroundPage() {
                 </p>
 
                 {fragment.snippet ? (
-                  <div className="mt-6 overflow-x-auto rounded-inner bg-ink p-4">
-                    <code className="font-mono text-caption-sm-regular whitespace-pre text-paper">
+                  <div className="mt-6 overflow-x-auto rounded-inner bg-ink p-4 dark:bg-paper-sunk">
+                    <code className="font-mono text-caption-sm-regular whitespace-pre text-paper dark:text-ink">
                       {fragment.snippet}
                     </code>
                   </div>
