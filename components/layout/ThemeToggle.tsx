@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-export function ThemeToggle() {
+export function ThemeToggle({ className = "text-ink-soft hover:bg-chip hover:text-ink" }: { className?: string }) {
   useEffect(() => {
     const system = window.matchMedia("(prefers-color-scheme: dark)");
 
@@ -39,7 +39,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggleTheme}
-      className="grid size-10 shrink-0 place-items-center rounded-full text-ink-soft transition-colors hover:bg-chip hover:text-ink"
+      className={`grid size-10 shrink-0 place-items-center rounded-full transition-colors ${className}`}
     >
       <span className="sr-only dark:hidden">Switch to dark mode</span>
       <span className="sr-only hidden dark:block">Switch to light mode</span>
