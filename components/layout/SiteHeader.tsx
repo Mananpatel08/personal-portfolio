@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { nav } from "@/lib/data/nav";
 import { profile } from "@/lib/data/profile";
+import { ThemeToggle } from "./ThemeToggle";
 import { cn } from "@/lib/utils";
 
 /**
@@ -59,13 +60,13 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 sm:h-20 max-w-[1200px] items-center justify-between px-5 sm:px-8 lg:px-10">
         <Link
           href="/"
-          className="group flex items-center gap-2.5 text-body-md-semibold text-ink"
+          className="group mr-auto flex items-center gap-2.5 text-body-md-semibold text-ink"
         >
           <Image src="/icon.svg" alt="" width={32} height={32} unoptimized />
           <span className="ulink">{profile.name}</span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Primary" className="ml-auto hidden items-center gap-1 md:flex">
           {nav.map((item) => (
             <Link
               key={item.href}
@@ -82,6 +83,8 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
+
+        <ThemeToggle />
 
         <button
           type="button"

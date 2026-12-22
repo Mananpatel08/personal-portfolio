@@ -1,0 +1,31 @@
+.banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: clamp(3rem, 6vw, 5rem) 1.25rem;
+  border-radius: var(--radius-feature);
+  color: white;
+  background:
+    linear-gradient(light-dark(transparent, #240c0759) 0 100%),
+    radial-gradient(ellipse var(--shade-width, 52%) 72% at 50% 43%, #802013a6 20%, transparent 91%),
+    radial-gradient(ellipse 65% 68% at 6% 115%, #ffc289 12%, #ff8a45 57%, transparent 77%),
+    linear-gradient(23deg, #b23811 15%, #ee6324 29%, transparent 43%),
+    linear-gradient(38deg, transparent 42%, #ff974f99 55%, transparent 65%),
+    linear-gradient(130deg, #ffb677, #d74b21 40%, #9d1127 78%, #e45324) #a8371d;
+}
+
+.banner h2 {
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+
+.banner a:focus-visible {
+  outline-color: white;
+}
+
+@media (width < 48rem) {
+  .banner { --shade-width: 95%; }
+}
