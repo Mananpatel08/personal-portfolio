@@ -44,7 +44,7 @@
   width: min(86cqw, 14rem);
   translate: -50% 0;
   border-radius: 1em;
-  box-shadow: 0 0.6em 2em #241b121c, 0 0 0 1px var(--color-line);
+  outline: 1px solid var(--color-line);
   background: var(--color-raised);
   font: 500 min(5.15cqw, 13px)/1.35 Arial, sans-serif;
   padding: 1.15em 1em 4em;
