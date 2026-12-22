@@ -28,8 +28,7 @@ export type Project = {
   homeSummary?: string;
   stack: string[];
   cover: CoverKind;
-  /** Layout weight on the work archive. */
-  scale: "feature" | "wide";
+  gallery: { description: string; tags: [string, string] };
   featured: boolean;
   links?: { label: string; href: string }[];
   /** Quiet factual details. Never presented as a stats bar. */
@@ -60,7 +59,10 @@ export const projects: Project[] = [
       "Paramiko",
     ],
     cover: "timely",
-    scale: "feature",
+    gallery: {
+      description: "A workspace for 40–50 people to track projects, log hours and chat in real time.",
+      tags: ["Django REST Framework", "Next.js"],
+    },
     featured: true,
     facts: [
       { label: "Users", value: "40–50 daily" },
@@ -156,7 +158,10 @@ export const projects: Project[] = [
       "JWT",
     ],
     cover: "steps",
-    scale: "feature",
+    gallery: {
+      description: "UK brokers can save a 13-step loan application and return to it without losing progress.",
+      tags: ["Django", "PostgreSQL"],
+    },
     featured: true,
     facts: [
       { label: "Form", value: "13 steps" },
@@ -245,7 +250,10 @@ export const projects: Project[] = [
       "A command-line tool that migrates a Microsoft SQL Server database to MySQL from a single YAML file — schema inferred, keys preserved, large tables batched. Published on PyPI.",
     stack: ["Python", "MySQL", "MS SQL Server", "YAML", "PyPI"],
     cover: "migrate",
-    scale: "wide",
+    gallery: {
+      description: "Move a SQL Server database to MySQL with one YAML file and a command.",
+      tags: ["Python", "MySQL"],
+    },
     featured: true,
     links: [
       { label: "PyPI", href: "https://pypi.org/project/mssql2mysql/" },
@@ -333,7 +341,10 @@ export const projects: Project[] = [
       "A two-part campaign platform: a public ordering site and an internal admin panel, with role-scoped permissions, bulk order import and inventory that keeps itself honest.",
     stack: ["Django REST Framework", "PostgreSQL", "Celery", "Django Groups"],
     cover: "sage",
-    scale: "wide",
+    gallery: {
+      description: "Customers order workwear online while the team manages inventory and bulk orders.",
+      tags: ["Django", "Celery"],
+    },
     featured: false,
     sections: [
       {
@@ -399,7 +410,10 @@ export const projects: Project[] = [
       "A pipeline that turns a lecture recording into readable notes: FFmpeg for audio, Whisper for transcription, then AI structuring — with live Markdown preview and PDF export.",
     stack: ["FastAPI", "Whisper", "FFmpeg", "React", "Docker Compose"],
     cover: "vidnote",
-    scale: "wide",
+    gallery: {
+      description: "Turn a recorded lecture into structured notes with a live preview and PDF export.",
+      tags: ["FastAPI", "Whisper"],
+    },
     featured: true,
     sections: [
       {
@@ -465,7 +479,10 @@ export const projects: Project[] = [
       "A conversational assistant that answers from live web search rather than model memory, using a LangGraph ReAct agent to decide when searching is actually warranted.",
     stack: ["FastAPI", "LangChain", "LangGraph", "React", "Groq", "Docker"],
     cover: "aizen",
-    scale: "wide",
+    gallery: {
+      description: "A chat assistant that checks the web when a question needs fresh information.",
+      tags: ["LangGraph", "React"],
+    },
     featured: false,
     sections: [
       {
@@ -529,7 +546,10 @@ export const projects: Project[] = [
       "The complete backend for a cross-platform mobile app that visualises custom prints on a photo of your wall, with dimension-based pricing and push notifications.",
     stack: ["Django REST Framework", "Firebase FCM", "PostgreSQL"],
     cover: "inkture",
-    scale: "wide",
+    gallery: {
+      description: "Preview a custom print on your wall and see how its size changes the price.",
+      tags: ["Django", "Firebase"],
+    },
     featured: false,
     sections: [
       {

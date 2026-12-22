@@ -85,9 +85,9 @@ app/
   sitemap.ts robots.ts
 components/
   layout/   Container · SiteHeader · SiteFooter · PageHeader
-  ui/       Card · Pill · Tag · StatusPill · ArrowLink · ArrowCue · icons
+  ui/       Card · Pill · Tag · StatusPill · ArrowLink · icons
   home/     Hero · Avatar · NowStrip · Bento + six bento cards
-  work/     ProjectCover · ProjectRow/Feature/Card/Compact · CaseSection
+  work/     ProjectCover · ProjectRow · ProjectGallery · ProjectCard · CaseSection
 lib/data/   profile · projects · experience · stack · approach · playground · nav
 ```
 
@@ -125,9 +125,8 @@ The scrubber is a transparent `<input type="range">` laid over the bars, so
 seeking works with a pointer *and* with arrow keys, and screen readers get a
 control they already understand (`aria-valuetext` reads "0:04 of 0:11").
 
-`ArrowCue` exists because `ArrowLink` renders an `<a>`. Inside a card that is
-*already* a link, use `ArrowCue` — nested anchors are invalid HTML and cause a
-hydration mismatch.
+`ProjectGallery` filters server-rendered cards by project type. Each card
+links to its case study and uses a separate disclosure for the author's role.
 
 **Project covers** (`components/work/ProjectCover.tsx`) are inline SVG diagrams,
 not stock art. Each draws the idea the project turns on: a message fanning out
