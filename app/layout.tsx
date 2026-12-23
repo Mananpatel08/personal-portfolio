@@ -51,13 +51,23 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f2f0ea",
-  colorScheme: "light",
+  colorScheme: "light dark",
 };
+
+// Resolve the preference before the browser paints the server-rendered page.
+const themeScript = `(() => {
+  let theme;
+  try { theme = localStorage.getItem("theme"); } catch {}
+  document.documentElement.dataset.theme = theme === "dark" || theme === "light"
+    ? theme : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body id="top" className="min-h-dvh antialiased">
         <a
           href="#main"
@@ -66,7 +76,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <div className="grain" aria-hidden="true" />
-        <SiteHeader />
+        <SiteHeader mode="floating" />  
         <main id="main">{children}</main>
         <SiteFooter />
       </body>
