@@ -112,7 +112,11 @@ export default function ExperiencePage() {
       </Container>
 
       <div className="mt-28 sm:mt-36">
-        <ContactBand />
+        <ContactBand
+          mode="minimal"
+          heading="Looking for a backend developer?"
+          description="Send me the role and a little about the problems your team is solving."
+        />
       </div>
     </>
   );

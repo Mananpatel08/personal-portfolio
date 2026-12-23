@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
-import { ContactBand } from "@/components/home/ContactBand";
 import { fragments } from "@/lib/data/playground";
 
 export const metadata: Metadata = {
@@ -102,10 +101,6 @@ export default function PlaygroundPage() {
           ))}
         </ul>
       </Container>
-
-      <div className="mt-28 sm:mt-36">
-        <ContactBand />
-      </div>
     </>
   );
 }

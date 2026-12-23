@@ -25,7 +25,11 @@ export default function WorkPage() {
       </Container>
 
       <div className="mt-28 sm:mt-36">
-        <ContactBand />
+        <ContactBand
+          mode="minimal"
+          heading="Have a project in mind?"
+          description="Tell me what you’re building and where you could use a hand."
+        />
       </div>
     </>
   );

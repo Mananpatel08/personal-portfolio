@@ -138,7 +138,11 @@ export default function AboutPage() {
       </Container>
 
       <div className="mt-28 sm:mt-36">
-        <ContactBand />
+        <ContactBand
+          mode="minimal"
+          heading="Interested in working together?"
+          description="I’d love to hear about your team and what you’re working on."
+        />
       </div>
     </>
   );
