@@ -1,48 +1,74 @@
-import { CopyButton } from "@/components/ui/CopyButton";
+import Link from "next/link";
 import { Container } from "@/components/layout/Container";
-import { StatusPill } from "@/components/ui/StatusPill";
-import { IconGithub, IconLinkedin, IconMail } from "@/components/ui/icons";
+import { IconArrow } from "@/components/ui/icons";
 import { profile } from "@/lib/data/profile";
+import styles from "./contactBand.module.css";
 
-const socials = [
-  { label: "GitHub", href: profile.links[0].href, Icon: IconGithub },
-  { label: "LinkedIn", href: profile.links[1].href, Icon: IconLinkedin },
-  { label: "Email", href: profile.links[3].href, Icon: IconMail },
-];
+type ContactBandProps =
+  | { mode: "gradient"; heading: string }
+  | { mode: "minimal"; heading: string; description: string };
 
-export function ContactBand() {
+function Envelope() {
+  return (
+    <svg
+      viewBox="0 0 110 98"
+      aria-hidden="true"
+      className="w-19 shrink-0 -rotate-9 drop-shadow-[0_7px_5px_#36160519] md:w-25"
+    >
+      <path fill="#9e391b" d="M5 42 50 10Q55 6 60 10L105 42V86Q105 91 99 91H11Q5 91 5 85Z" />
+      <g className="motion-safe:transition-transform motion-safe:duration-350 motion-safe:group-hover:-translate-y-1.5 motion-safe:group-focus-within:-translate-y-1.5">
+        <rect x="16" y="14" width="78" height="62" rx="5" fill="#fffcf7" stroke="#30170719" />
+        <path d="M26 30h33m-33 7h50m-50 7h32" stroke="#d5ccc3" strokeWidth="2.6" strokeLinecap="round" />
+      </g>
+      <path d="M5 42 56 70 105 42V85Q105 91 99 91H11Q5 91 5 85Z" fill="#e88049" />
+      <path d="M6 88 50 61Q55 58 60 61L104 88Q103 92 98 92H12Q7 92 6 88" fill="#c65427" />
+    </svg>
+  );
+}
+
+export function ContactBand(props: ContactBandProps) {
+  if (props.mode === "minimal") {
+    return (
+      <Container>
+        <section
+          aria-labelledby="contact-heading"
+          className="card group flex flex-col items-start gap-5 p-6 md:flex-row md:items-center md:gap-6 md:p-8"
+        >
+          <Envelope />
+          <div className="md:mr-auto">
+            <h2 id="contact-heading" className="text-[clamp(1.625rem,3vw,2.25rem)] leading-[1.13] font-[550] tracking-[-0.04em] text-balance">
+              {props.heading}
+            </h2>
+            <p className="mt-2 text-body-md-regular text-ink-soft">{props.description}</p>
+          </div>
+          <Link
+            href="/contact"
+            className="inline-flex shrink-0 items-center gap-3 rounded-full bg-ink px-5 py-3 text-body-sm-medium text-paper transition-colors after:absolute after:inset-0 after:rounded-card group-hover:bg-accent"
+          >
+            Get in touch
+            <IconArrow className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
+          </Link>
+        </section>
+      </Container>
+    );
+  }
+
   return (
     <Container>
-      <section className="rounded-feature border border-line bg-surface p-6 sm:p-12 lg:p-16">
-        <h2 className="max-w-[17ch] text-display text-ink">
-          Need a hand with your backend?
+      <section aria-labelledby="contact-heading" className={styles.banner}>
+        <div className="text-body-2xs-medium">{profile.availability.label}</div>
+        <h2 id="contact-heading" className="mt-5 text-balance">
+          {props.heading}
         </h2>
-
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          <a
-            href={`mailto:${profile.email}`}
-            className="group inline-block text-[clamp(1rem,5.5vw,1.75rem)] font-medium text-ink transition-colors duration-300 hover:text-accent "
-          >
-            <span className="ulink">{profile.email}</span>
-          </a>
-          <CopyButton value={profile.email} label="Copy email address" />
-        </div>
-
-        <div className="mt-9 flex flex-wrap items-center gap-3 sm:mt-11">
-          <StatusPill />
-          {socials.map(({ label, href, Icon }) => (
-            <a
-              key={label}
-              href={href}
-              target={href.startsWith("http") ? "_blank" : undefined}
-              rel="noreferrer noopener"
-              aria-label={label}
-              className="flex size-10 items-center justify-center rounded-full border border-line bg-surface text-ink-soft shadow-pill transition-all duration-400 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-0.5 hover:text-accent hover:shadow-card"
-            >
-              <Icon />
-            </a>
-          ))}
-        </div>
+        <p className="mt-4 max-w-[46ch] text-balance text-body-sm-regular sm:text-body-md-regular">
+          Tell me what you’re building, where you’re stuck, or who you’re looking to hire.
+        </p>
+        <Link
+          href="/contact"
+          className="mt-7 inline-flex shrink-0 items-center gap-3 rounded-full bg-surface px-5 py-3 text-body-sm-medium text-ink shadow-card transition-colors hover:text-accent"
+        >
+          Get in touch <IconArrow />
+        </Link>
       </section>
     </Container>
   );

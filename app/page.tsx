@@ -2,7 +2,7 @@ import { Container } from "@/components/layout/Container";
 import { Hero } from "@/components/home/Hero";
 import { Bento } from "@/components/home/Bento";
 import { WhatIBuild } from "@/components/home/WhatIBuild";
-import { HomeContact } from "@/components/home/HomeContact";
+import { ContactBand } from "@/components/home/ContactBand";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { ProjectRow } from "@/components/work/ProjectRow";
 import { featuredProjects } from "@/lib/data/projects";
@@ -37,7 +37,7 @@ export default function HomePage() {
       </Container>
 
       <div className="mt-20 sm:mt-28">
-        <HomeContact />
+        <ContactBand mode="gradient" heading="Need a hand with your backend?" />
       </div>
     </>
   );
