@@ -22,13 +22,13 @@ export function ApproachCard({ className }: { className?: string }) {
   };
 
   return (
-    <Card className={cn("flex min-h-[20rem] flex-col p-5 lg:min-h-0", className)}>
+    <Card className={cn("flex min-h-64 flex-col p-3.5 sm:min-h-[20rem] sm:p-5 lg:min-h-0", className)}>
       <div>
         <Pill icon={<IconRoute />}>How I work</Pill>
       </div>
 
       {/* Share one grid cell so even the longest step leaves the tabs in place. */}
-      <div className="mt-auto grid items-end pt-10 lg:pt-6">
+      <div className="mt-auto grid items-end pt-6 sm:pt-10 lg:pt-6">
         {approach.map((step, i) => (
           <div
             key={step.id}
@@ -57,7 +57,7 @@ export function ApproachCard({ className }: { className?: string }) {
         role="tablist"
         aria-label="How I work"
         onKeyDown={onKeyDown}
-        className="relative mt-5 flex rounded-full bg-chip p-[3px]"
+        className="relative mt-4 flex sm:mt-5 rounded-full bg-chip p-[3px]"
       >
         <div aria-hidden="true" className="absolute inset-[3px]">
           <div
