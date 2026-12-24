@@ -64,10 +64,10 @@ export function ProjectCard({ project, mode = "gallery" }: ProjectCardProps) {
           </svg>
           {project.context}
         </div>
-        <div className="flex flex-1 flex-col rounded-card rounded-tl-none bg-surface p-3.5">
+        <div className="flex flex-1 flex-col rounded-card rounded-tl-none bg-surface p-2.5 sm:p-3.5">
           {cover}
-          <div className="@container mx-1 mt-4 mb-1">
-            <div className="flex items-center justify-between gap-2 @max-[300px]:[&_li]:px-1.5">
+          <div className="@container mx-0.5 mt-3 mb-0.5 sm:mx-1 sm:mt-4 sm:mb-1">
+            <div className="flex flex-wrap items-center justify-between gap-2 @max-[300px]:[&_li]:px-1.5">
               {title}
               {tags}
             </div>

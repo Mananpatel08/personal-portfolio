@@ -35,7 +35,7 @@ export function ProjectGallery({ items }: { items: GalleryItem[] }) {
 
   return (
     <>
-      <header className="flex flex-wrap items-center justify-between gap-5 pt-10 pb-6 sm:pt-16 sm:pb-9">
+      <header className="flex flex-wrap items-center justify-between gap-3 pt-4 pb-4 sm:gap-5 sm:pt-16 sm:pb-9">
         <h1 className="text-display text-ink">Work</h1>
         <div
           role="group"
@@ -71,7 +71,7 @@ export function ProjectGallery({ items }: { items: GalleryItem[] }) {
       <p className="sr-only" role="status">
         {visible.length} {visible.length === 1 ? "project" : "projects"} shown
       </p>
-      <div className="grid gap-4 sm:grid-cols-2 lg:gap-6">
+      <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:gap-6">
         {visible.map(({ slug, card }) => (
           <div key={slug} className="min-w-0">{card}</div>
         ))}

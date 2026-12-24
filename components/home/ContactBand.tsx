@@ -5,7 +5,7 @@ import { profile } from "@/lib/data/profile";
 import styles from "./contactBand.module.css";
 
 type ContactBandProps =
-  | { mode: "gradient"; heading: string }
+  | { mode: "gradient"; heading: string; compactMobile?: boolean }
   | { mode: "minimal"; heading: string; description: string };
 
 function Envelope() {
@@ -54,8 +54,8 @@ export function ContactBand(props: ContactBandProps) {
   }
 
   return (
-    <Container>
-      <section aria-labelledby="contact-heading" className={styles.banner}>
+    <Container className={props.compactMobile ? "max-sm:px-4" : undefined}>
+      <section aria-labelledby="contact-heading" className={styles.banner} data-compact={props.compactMobile}>
         <div className="text-body-2xs-medium">{profile.availability.label}</div>
         <h2 id="contact-heading" className="mt-5 text-balance">
           {props.heading}

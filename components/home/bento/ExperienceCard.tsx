@@ -50,7 +50,7 @@ export function ExperienceCard({ className }: { className?: string }) {
   );
 
   return (
-    <Card className={cn("flex flex-col p-5", className)}>
+    <Card className={cn("flex flex-col p-3 min-[512px]:p-3.5 sm:p-5", className)}>
       <div>
         <Pill icon={<IconBriefcase />}>Experience</Pill>
       </div>
@@ -69,7 +69,7 @@ export function ExperienceCard({ className }: { className?: string }) {
            scrolls. A fixed height left a void whenever the list was short.
            (flex-1 would not work — in an auto-height flex column overflow-y
            never engages and the list just grows.) */
-        className="edge-mask rail-scroll mt-5 max-h-[11.5rem] overflow-y-auto pr-3"
+        className="edge-mask rail-scroll mt-5 max-h-[11.5rem] overflow-y-auto min-[512px]:pr-3"
       >
         <ol className="relative py-1">
           <span
@@ -77,7 +77,7 @@ export function ExperienceCard({ className }: { className?: string }) {
             className="absolute top-2.5 bottom-2.5 left-[4px] w-[2px] rounded-full bg-ink/40"
           />
           {timeline.map((item) => (
-            <li key={item.id} className="relative pb-7 pl-6 last:pb-0">
+            <li key={item.id} className="relative pb-7 pl-4 min-[512px]:pl-6 last:pb-0">
               <span
                 aria-hidden="true"
                 className={cn(
@@ -87,7 +87,7 @@ export function ExperienceCard({ className }: { className?: string }) {
               />
               {item.href ? (
                 <Link href={item.href} className="group block">
-                  <span className="block text-h6-semibold text-ink">
+                  <span className="block text-h6-semibold text-ink min-[360px]:max-[512px]:text-body-sm-medium">
                     <span className="ulink">{item.label}</span>
                   </span>
                   <span className="mt-1 block text-body-2xs-regular text-ink-soft">
@@ -96,7 +96,7 @@ export function ExperienceCard({ className }: { className?: string }) {
                 </Link>
               ) : (
                 <>
-                  <span className="block text-h6-semibold text-ink">
+                  <span className="block text-h6-semibold text-ink min-[360px]:max-[512px]:text-body-sm-medium">
                     {item.label}
                   </span>
                   <span className="mt-1 block text-body-2xs-regular text-ink-soft">

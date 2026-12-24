@@ -71,18 +71,18 @@ export default function ExperiencePage() {
                   {built.length > 0 && (
                     <div className="mt-9">
                       <p className="text-caption-sm-regular text-ink-soft">Projects</p>
-                      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      <div className="mt-4 grid grid-cols-2 gap-2.5 sm:gap-3">
                         {built.map((project) => (
                           <Link
                             key={project.slug}
                             href={`/work/${project.slug}`}
-                            className="card card-hover group flex items-start justify-between gap-4 p-5"
+                            className="card card-hover group flex items-start justify-between gap-1 p-3 sm:gap-4 sm:p-5"
                           >
                             <span>
                               <span className="block text-body-2xs-regular text-ink">
                                 {project.name}
                               </span>
-                              <span className="mt-1 block text-caption-sm-regular text-ink-soft">
+                              <span className="mt-1 block text-caption-sm-regular max-sm:leading-snug text-ink-soft">
                                 {project.tagline}
                               </span>
                             </span>

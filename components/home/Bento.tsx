@@ -8,17 +8,17 @@ import { HobbyCard } from "./bento/HobbyCard";
 
 export function Bento() {
   return (
-    <Container>
+    <Container className="max-sm:px-4">
       <section
         aria-label="At a glance"
-        className="grid grid-cols-1 gap-3.5 sm:gap-4 md:grid-flow-row-dense md:grid-cols-2 lg:auto-rows-fr lg:grid-cols-4 lg:gap-5"
+        className="grid grid-cols-2 gap-2.5 sm:gap-4 grid-flow-row-dense lg:auto-rows-fr lg:grid-cols-4 lg:gap-5"
       >
-        <ExperienceCard />
-        <MusicCard className="md:col-span-2" />
-        <PackageCard />
+        <ExperienceCard className="max-[360px]:col-span-2" />
+        <MusicCard className="col-span-2" />
+        <PackageCard className="max-[360px]:col-span-2" />
         <LocationCard />
         <HobbyCard />
-        <ApproachCard className="md:col-span-2" />
+        <ApproachCard className="col-span-2" />
       </section>
     </Container>
   );

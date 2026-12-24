@@ -91,7 +91,7 @@ export default function AboutPage() {
             The tools I reach for, and roughly in what order.
           </h2>
 
-          <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-7 sm:mt-12 sm:gap-x-8 sm:gap-y-10 lg:grid-cols-4">
             {stack.map((group) => (
               <div key={group.label}>
                 <p className="font-mono text-caption-sm-regular tracking-[0.08em] uppercase text-ink-faint">

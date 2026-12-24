@@ -74,7 +74,7 @@ const capabilities = [
 export function WhatIBuild() {
   return (
     <section aria-labelledby="what-i-build">
-      <header className="mb-6 flex flex-col gap-3 md:mb-8 md:flex-row md:items-center md:justify-between">
+      <header className="mb-4 flex flex-col gap-2 sm:mb-6 sm:gap-3 md:mb-8 md:flex-row md:items-center md:justify-between">
         <h2 id="what-i-build" className="text-h3-medium sm:text-h2-medium">
           What I build
         </h2>
@@ -83,7 +83,7 @@ export function WhatIBuild() {
           and move data between systems.
         </p>
       </header>
-      <div className="grid gap-3.5 min-[512px]:grid-cols-2 md:grid-cols-4 md:gap-2.5 lg:gap-4">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 md:grid-cols-4 md:gap-2.5 lg:gap-4">
         {capabilities.map((item) => (
           <article key={item.label} className={s.panel}>
             <Pill icon={

@@ -60,7 +60,8 @@ export function ProjectRow({ project }: { project: Project }) {
               {project.name}
             </h3>
             <p className="mt-2 max-w-[46ch] text-body-sm-regular text-ink-soft sm:mt-4 lg:text-body-md-regular">
-              {project.homeSummary ?? project.summary}
+              <span className="min-[512px]:hidden">{project.tagline}</span>
+              <span className="max-[512px]:hidden">{project.homeSummary ?? project.summary}</span>
             </p>
           </div>
         </div>
