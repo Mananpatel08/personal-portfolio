@@ -29,3 +29,7 @@
 @media (width < 48rem) {
   .banner { --shade-width: 95%; }
 }
+
+@media (width < 40rem) {
+  .banner[data-compact="true"] { padding: 2rem 1rem; }
+}

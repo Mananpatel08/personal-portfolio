@@ -45,19 +45,19 @@ export function MusicCard({ className }: { className?: string }) {
   };
 
   return (
-    <Card className={cn("flex flex-col p-5", className)}>
+    <Card className={cn("flex flex-col p-3.5 sm:p-5", className)}>
       <div>
         <Pill icon={<IconHeadphones />}>Listening room</Pill>
       </div>
 
-      <div className="mt-6 flex flex-1 flex-col gap-4 sm:flex-row sm:gap-8 lg:gap-10">
+      <div className="mt-4 grid grid-cols-[28%_1fr] gap-x-4 sm:mt-6 sm:flex sm:flex-1 sm:gap-8 lg:gap-10">
         <AlbumArt
           track={track}
-          className="w-36 shrink-0 self-center sm:w-auto sm:self-stretch sm:max-h-52 md:max-lg:min-h-52 md:max-h-56 xl:max-h-60"
+          className="row-span-2 w-full shrink-0 self-center sm:w-auto sm:self-stretch sm:max-h-52 md:max-lg:min-h-52 md:max-h-56 xl:max-h-60"
         />
 
-        <div className="flex min-w-0 flex-1 flex-col">
-          <div className="min-w-0 flex-1">
+        <div className="contents sm:flex sm:min-w-0 sm:flex-1 sm:flex-col">
+          <div className="min-w-0 flex-1 self-center sm:self-stretch">
             <h3 className="truncate text-h4-semibold text-ink">
               {track.title}
             </h3>
@@ -66,7 +66,7 @@ export function MusicCard({ className }: { className?: string }) {
             </p>
           </div>
 
-          <div className="mt-5 flex items-center gap-3">
+          <div className="mt-2 flex items-center gap-3 sm:mt-5">
             <ProgressBar
               progress={progress}
               onSeek={player.seekTo}
@@ -83,7 +83,7 @@ export function MusicCard({ className }: { className?: string }) {
             </span>
           </div>
 
-          <div className="-ml-2 mt-3 flex items-center gap-0.5">
+          <div className="col-span-2 -ml-2 mt-3 flex items-center gap-0.5">
             <button
               type="button"
               onClick={() => step(-1)}

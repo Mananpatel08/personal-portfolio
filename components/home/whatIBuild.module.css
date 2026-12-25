@@ -6,13 +6,11 @@
   overflow: hidden;
   background: var(--color-surface);
   border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
   padding: clamp(12px, 1.6vw, 20px);
   padding-bottom: 0;
 }
-
-.panel:first-child { border-bottom-left-radius: var(--radius-card); }
-.panel:last-child { border-top-right-radius: var(--radius-card); }
 
 .panel h3 {
   margin: 1.1em 0 0.45em;
@@ -123,10 +121,9 @@
 .chart i:nth-child(5) { background: var(--color-accent); }
 .days { margin-top: 0.5em; text-align: center; word-spacing: 1.2em; color: var(--color-ink-soft); }
 
-@media (width < 32rem) {
-  .panel { padding: 18px 18px 0; }
-  .panel h3 { font-size: 21px; }
-  .panel p { font-size: 14px; padding-bottom: 22px; }
-  .crop { height: 120px; }
-  .sample { width: min(82%, 16rem); font-size: 10px; }
+@media (width < 40rem) {
+  .panel { padding: clamp(8px, 2.4vw, 10px); padding-bottom: 0; }
+  .panel > span { padding: 5px 7px; gap: 4px; font-size: 11px; }
+  .panel h3 { margin: 10px 0 5px; }
+  .panel p { padding-bottom: 12px; }
 }

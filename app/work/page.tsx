@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function WorkPage() {
   return (
     <>
-      <Container>
+      <Container className="max-sm:px-4">
         <ProjectGallery
           items={projects.map((project) => ({
             slug: project.slug,
@@ -24,8 +24,12 @@ export default function WorkPage() {
         />
       </Container>
 
-      <div className="mt-28 sm:mt-36">
-        <ContactBand />
+      <div className="mt-14 sm:mt-36">
+        <ContactBand
+          mode="minimal"
+          heading="Have a project in mind?"
+          description="Tell me what you’re building and where you could use a hand."
+        />
       </div>
     </>
   );

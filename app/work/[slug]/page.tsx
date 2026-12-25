@@ -150,7 +150,7 @@ export default async function CaseStudyPage({
       </Container>
 
       <div className="mt-28 sm:mt-36">
-        <ContactBand />
+        <ContactBand mode="gradient" heading="Let’s build something together." />
       </div>
     </>
   );
