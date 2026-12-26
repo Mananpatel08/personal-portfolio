@@ -10,14 +10,19 @@ import { cn } from "@/lib/utils";
 export function Avatar({
   src,
   className,
+  size = "default",
 }: {
   src?: string;
   className?: string;
+  size?: "default" | "large";
 }) {
   return (
     <div
       className={cn(
-        "relative size-[84px] shrink-0 overflow-hidden rounded-[20px] shadow-card sm:size-[104px] sm:rounded-[24px]",
+        "relative shrink-0 overflow-hidden rounded-[12px] shadow-card sm:rounded-[16px]",
+        size === "large"
+          ? "size-[104px] text-[76px] sm:size-[128px] sm:text-[94px]"
+          : "size-[84px] text-[62px] sm:size-[104px] sm:text-[76px]",
         !src && "bg-accent",
         className,
       )}
@@ -27,7 +32,7 @@ export function Avatar({
           src={src}
           alt={`${profile.name}, ${profile.role}`}
           fill
-          sizes="108px"
+          sizes={size === "large" ? "128px" : "104px"}
           priority
           className="object-cover"
         />
@@ -35,7 +40,7 @@ export function Avatar({
         <>
           <span
             aria-hidden="true"
-            className="absolute inset-0 flex items-center justify-center pb-[0.06em] text-[62px] font-medium leading-none tracking-[-0.06em] text-paper/95 select-none sm:text-[76px]"
+            className="absolute inset-0 flex items-center justify-center pb-[0.06em] font-medium leading-none tracking-[-0.06em] text-paper/95 select-none"
           >
             M
           </span>

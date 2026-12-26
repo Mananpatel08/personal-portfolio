@@ -2,12 +2,10 @@ import type { Metadata } from "next";
 import { Container } from "@/components/layout/Container";
 import { ContactBand } from "@/components/home/ContactBand";
 import { Avatar } from "@/components/home/Avatar";
-import { LocalTime } from "@/components/ui/LocalTime";
+import { ProfileCard } from "./ProfileCard";
 import { approach } from "@/lib/data/approach";
-import { experience } from "@/lib/data/experience";
 import { profile } from "@/lib/data/profile";
 import { stack } from "@/lib/data/stack";
-import { formatRange } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "About",
@@ -16,14 +14,12 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-  const current = experience[0];
-
   return (
     <>
       <Container>
         <header className="pt-10 pb-14 sm:pt-16 sm:pb-16">
           <div className="flex flex-col gap-7 sm:flex-row sm:items-start sm:gap-9">
-            <Avatar />
+            <Avatar size="large" />
             <h1 className="max-w-[20ch] text-pretty text-display text-ink">
               I learned most of this by being the only backend person on the
               project.
@@ -41,48 +37,7 @@ export default function AboutPage() {
           </div>
 
           <aside className="lg:col-span-4 lg:col-start-9">
-            <div className="card p-6 sm:p-7">
-              <dl className="space-y-5">
-                <div>
-                  <dt className="text-caption-sm-regular text-ink-soft">Currently</dt>
-                  <dd className="mt-1.5 text-body-sm-medium text-ink">
-                    {current.role}, {current.org}
-                  </dd>
-                  <dd className="mt-0.5 font-mono text-caption-sm-regular text-ink-soft">
-                    {formatRange(current.start, current.end)}
-                  </dd>
-                </div>
-                <div className="border-t border-line pt-5">
-                  <dt className="text-caption-sm-regular text-ink-soft">Based in</dt>
-                  <dd className="mt-1.5 text-body-sm-medium text-ink">
-                    {profile.location.city}, {profile.location.country}
-                  </dd>
-                  <dd className="mt-0.5 font-mono text-caption-sm-regular tabular-nums text-ink-soft">
-                    <LocalTime /> {profile.location.offset}
-                  </dd>
-                </div>
-                <div className="border-t border-line pt-5">
-                  <dt className="text-caption-sm-regular text-ink-soft">Studied</dt>
-                  <dd className="mt-1.5 text-body-sm-medium text-ink">
-                    {experience[1].role}
-                  </dd>
-                  <dd className="mt-0.5 font-mono text-caption-sm-regular text-ink-soft">
-                    {experience[1].org}
-                  </dd>
-                </div>
-                <div className="border-t border-line pt-5">
-                  <dt className="text-caption-sm-regular text-ink-soft">Email</dt>
-                  <dd className="mt-1.5">
-                    <a
-                      href={`mailto:${profile.email}`}
-                      className="text-body-sm-medium text-ink transition-colors hover:text-accent"
-                    >
-                      <span className="ulink">{profile.email}</span>
-                    </a>
-                  </dd>
-                </div>
-              </dl>
-            </div>
+            <ProfileCard mode="map" />
           </aside>
         </div>
 
