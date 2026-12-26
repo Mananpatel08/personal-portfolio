@@ -1,9 +1,11 @@
-import { CopyButton } from "@/components/ui/CopyButton";
 import { Card } from "@/components/ui/Card";
+import { CopyButton } from "@/components/ui/CopyButton";
 import { Pill } from "@/components/ui/Pill";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { IconPackage } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
+
+const installCommand = "pip install mssql2mysql";
 
 export function PackageCard({ className }: { className?: string }) {
   return (
@@ -19,14 +21,14 @@ export function PackageCard({ className }: { className?: string }) {
         </p>
       </div>
 
-      <div className="well mt-5 flex items-center gap-1 p-2 min-[360px]:max-[512px]:mt-3 min-[360px]:max-[512px]:p-1">
-        <span aria-hidden="true" className="font-mono text-caption-sm-regular text-accent min-[360px]:max-[512px]:hidden">
+      <div className="well @container mt-5 flex items-center gap-1 py-1 pr-1 pl-2 min-[360px]:max-[512px]:mt-3">
+        <span aria-hidden="true" className="hidden font-mono text-xs text-accent select-none @min-[13rem]:inline">
           $
         </span>
-        <code className="flex-1 font-mono text-caption-sm-regular text-ink">
-          pip install mssql2mysql
+        <code className="flex-1 font-mono text-xs leading-4 text-ink select-all @min-[11.75rem]:@max-[13rem]:text-[11px]">
+          {installCommand}
         </code>
-        <CopyButton value="pip install mssql2mysql" label="Copy installation command" />
+        <CopyButton value={installCommand} label="Copy installation command" />
       </div>
 
       <div className="mt-4">

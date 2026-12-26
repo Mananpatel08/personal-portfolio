@@ -74,10 +74,10 @@ export function SiteHeader({ mode = "floating" }: { mode?: HeaderMode }) {
           <Link
             href="/"
             aria-label={`${profile.name} home`}
-            className="group flex items-center gap-2.5 justify-self-start whitespace-nowrap text-body-md-semibold"
+            className="flex items-center gap-2.5 justify-self-start whitespace-nowrap text-body-md-semibold"
           >
             <Image src="/icon.svg" alt="" width={capsule ? 38 : 32} height={capsule ? 38 : 32} unoptimized />
-            {!capsule && <span className="ulink max-[320px]:hidden max-[350px]:text-sm">{profile.name}</span>}
+            {!capsule && <span className="max-[320px]:hidden max-[350px]:text-sm">{profile.name}</span>}
           </Link>
 
           <nav
