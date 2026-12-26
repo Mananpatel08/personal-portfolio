@@ -4,7 +4,7 @@ import { Container } from "@/components/layout/Container";
 import { ContactBand } from "@/components/home/ContactBand";
 import { Avatar } from "@/components/home/Avatar";
 import { ProfileCard } from "./ProfileCard";
-import { approach } from "@/lib/data/approach";
+import { ApproachSteps } from "./ApproachSteps";
 import { profile } from "@/lib/data/profile";
 import { stack } from "@/lib/data/stack";
 
@@ -68,25 +68,7 @@ export default function AboutPage() {
           </dl>
         </section>
 
-        <section className="mt-14 border-t border-line pt-9 sm:mt-21 sm:pt-14">
-          <h2 className="max-w-[22ch] text-h2-medium text-ink">
-            Four steps, in the order I actually work in.
-          </h2>
-
-          <ol className="mt-12 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2">
-            {approach.map((step) => (
-              <li key={step.id} className="border-t border-line pt-6">
-                <p className="font-mono text-caption-sm-regular tabular-nums text-ink-faint">
-                  {step.id}
-                </p>
-                <h3 className="mt-2 text-h5-medium text-ink">{step.title}</h3>
-                <p className="mt-3 max-w-[48ch] text-body-sm-regular text-ink-soft">
-                  {step.body}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </section>
+        <ApproachSteps mode="timeline" />
       </Container>
 
       <div className="mt-28 sm:mt-36">
