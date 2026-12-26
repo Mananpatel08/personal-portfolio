@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import { Container } from "@/components/layout/Container";
 import { ContactBand } from "@/components/home/ContactBand";
 import { Avatar } from "@/components/home/Avatar";
@@ -41,37 +42,33 @@ export default function AboutPage() {
           </aside>
         </div>
 
-        <section className="mt-24 border-t border-line pt-12 sm:mt-32 sm:pt-16">
-          <h2 className="max-w-[22ch] text-h2-medium text-ink">
-            The tools I reach for, and roughly in what order.
-          </h2>
-
-          <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-7 sm:mt-12 sm:gap-x-8 sm:gap-y-10 lg:grid-cols-4">
+        <section className="mt-13 grid gap-8 border-t border-line pt-9 sm:mt-21 sm:pt-14 lg:grid-cols-[30%_1fr] lg:gap-x-[5%]">
+          <h2 className="text-h2-medium tracking-tight text-ink">Tools I reach for.</h2>
+          <dl className="divide-y divide-line text-base leading-[1.55] sm:leading-[1.65]">
             {stack.map((group) => (
-              <div key={group.label}>
-                <p className="font-mono text-caption-sm-regular tracking-[0.08em] uppercase text-ink-faint">
-                  {group.label}
-                </p>
-                <ul className="mt-4 space-y-2 border-t border-line pt-4">
-                  {group.items.map((item) => (
-                    <li
-                      key={item}
-                      className={
-                        group.primary?.includes(item)
-                          ? "text-body-sm-medium text-ink"
-                          : "text-body-sm-medium text-ink-soft"
-                      }
-                    >
-                      {item}
-                    </li>
+              <div
+                key={group.label}
+                className="grid gap-1 py-4 first:pt-0 last:pb-0 sm:grid-cols-[8rem_1fr] sm:gap-5 sm:py-5"
+              >
+                <dt className="font-semibold text-ink">{group.label}</dt>
+                <dd className="text-pretty text-[15px] font-[440] text-ink-soft sm:text-base sm:leading-[1.65]">
+                  {group.items.map((item, index) => (
+                    <Fragment key={item}>
+                      {index > 0 && ", "}
+                      {group.primary?.includes(item) ? (
+                        <strong className="whitespace-nowrap font-[540] text-ink">{item}</strong>
+                      ) : (
+                        <span className="whitespace-nowrap">{item}</span>
+                      )}
+                    </Fragment>
                   ))}
-                </ul>
+                </dd>
               </div>
             ))}
-          </div>
+          </dl>
         </section>
 
-        <section className="mt-24 border-t border-line pt-12 sm:mt-32 sm:pt-16">
+        <section className="mt-14 border-t border-line pt-9 sm:mt-21 sm:pt-14">
           <h2 className="max-w-[22ch] text-h2-medium text-ink">
             Four steps, in the order I actually work in.
           </h2>
