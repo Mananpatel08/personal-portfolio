@@ -7,7 +7,7 @@ export function Hero() {
   return (
     <Container className="max-sm:px-4">
       <section className="pt-12 pb-9 sm:pt-20 sm:pb-20 lg:pt-24 lg:pb-24">
-        <Avatar className="rounded-[12px]! sm:rounded-[16px]!" />
+        <Avatar />
 
         {/* One sentence, two levels: the muted clause carries the facts. */}
         <h1 className="mt-5 max-w-[17ch] text-pretty text-display leading-[1.015] text-ink sm:mt-9 sm:max-w-[30ch]">
