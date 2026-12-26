@@ -76,7 +76,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <div className="grain" aria-hidden="true" />
-        <SiteHeader mode="floating" />  
+        <SiteHeader mode="floating" mobileMode="icon-only" />
         <main id="main">{children}</main>
         <SiteFooter />
       </body>

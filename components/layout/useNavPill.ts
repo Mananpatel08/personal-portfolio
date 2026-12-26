@@ -64,6 +64,12 @@ export function useNavPill(pathname: string, mode: string) {
       tab.setPointerCapture(event.pointerId);
       drag.current = { id: event.pointerId, startX: event.clientX, tab, moved: false };
     },
+    onContextMenu(event) {
+      // Keep a long touch on the active pill from opening the link menu mid-drag.
+      if (drag.current && window.matchMedia("(pointer: coarse)").matches) {
+        event.preventDefault();
+      }
+    },
     onPointerMove(event) {
       const current = drag.current;
       const pill = highlight.current;
