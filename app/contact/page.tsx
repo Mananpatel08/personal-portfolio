@@ -1,4 +1,3 @@
-import { CopyButton } from "@/components/ui/CopyButton";
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/Container";
 import { StatusPill } from "@/components/ui/StatusPill";
@@ -43,7 +42,6 @@ export default function ContactPage() {
             />
             <span className="ulink break-words">{profile.email}</span>
           </a>
-          <CopyButton value={profile.email} label="Copy email address" />
         </div>
 
         <p className="mt-9 max-w-[54ch] text-body-md-regular text-ink-soft sm:mt-11">

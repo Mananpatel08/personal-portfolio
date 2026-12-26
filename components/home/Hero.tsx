@@ -6,7 +6,7 @@ import { HeroStrip } from "./HeroStrip";
 export function Hero() {
   return (
     <Container className="max-sm:px-4">
-      <section className="pt-4 pb-9 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24">
+      <section className="pt-12 pb-9 sm:pt-20 sm:pb-20 lg:pt-24 lg:pb-24">
         <Avatar />
 
         {/* One sentence, two levels: the muted clause carries the facts. */}
